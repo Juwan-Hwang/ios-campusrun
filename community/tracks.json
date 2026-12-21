@@ -1,0 +1,2750 @@
+[
+ {
+  "id": "c7d1a3155",
+  "name": "阿坝师范学院",
+  "campus": "水磨校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.92816,
+    103.4159558
+   ],
+   "heading": 360.0,
+   "straight": 81.88,
+   "radius": 38.97
+  },
+  "keywords": "阿坝师范 阿师 abashifanxueyuan absfxy shuimoxiaoqu abashifan absf ashi as",
+  "letter": "A"
+ },
+ {
+  "id": "c5c19e040",
+  "name": "北京大学",
+  "campus": "昌平校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.2453842,
+    116.1830409
+   ],
+   "heading": 7.0,
+   "straight": 88.16,
+   "radius": 40.22
+  },
+  "keywords": "北大 beijingdaxue bjdx changpingxiaoqu beida bd",
+  "letter": "B"
+ },
+ {
+  "id": "c3f7ba2b3",
+  "name": "北京大学",
+  "campus": "深圳研究生院",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.5948874,
+    113.9759381
+   ],
+   "heading": 178.0,
+   "straight": 80.78,
+   "radius": 37.02
+  },
+  "keywords": "北大 beijingdaxue bjdx shenzhenyanjiushengyuan beida bd",
+  "letter": "B"
+ },
+ {
+  "id": "c868deb13",
+  "name": "北京大学",
+  "campus": "燕园校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9938574,
+    116.3062493
+   ],
+   "heading": 166.0,
+   "straight": 48.66,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "北大 beijingdaxue bjdx yanyuanxiaoqu beida bd",
+  "letter": "B"
+ },
+ {
+  "id": "c1f84baa9",
+  "name": "北京大学",
+  "campus": "燕园校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9863202,
+    116.3071282
+   ],
+   "heading": 177.0,
+   "straight": 86.01,
+   "radius": 35.57
+  },
+  "keywords": "北大 beijingdaxue bjdx yanyuanxiaoqu beida bd",
+  "letter": "B"
+ },
+ {
+  "id": "c3ed32287",
+  "name": "北京大学",
+  "campus": "医学部",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9831525,
+    116.3537609
+   ],
+   "heading": 177.0,
+   "straight": 84.86,
+   "radius": 36.23
+  },
+  "keywords": "北大 beijingdaxue bjdx yixuebu beida bd",
+  "letter": "B"
+ },
+ {
+  "id": "c7de7bd1c",
+  "name": "北京航空航天大学",
+  "campus": "沙河校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.151011,
+    116.2697967
+   ],
+   "heading": 176.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "北航 beijinghangkonghangtiandaxue bjhkhtdx shahexiaoqu beihang bh",
+  "letter": "B"
+ },
+ {
+  "id": "c000aa674",
+  "name": "北京航空航天大学",
+  "campus": "学院路校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9788805,
+    116.3397932
+   ],
+   "heading": 177.0,
+   "straight": 83.76,
+   "radius": 31.78
+  },
+  "accuracy": "estimated",
+  "keywords": "北航 beijinghangkonghangtiandaxue bjhkhtdx xueyuanluxiaoqu beihang bh",
+  "letter": "B"
+ },
+ {
+  "id": "c16827562",
+  "name": "北京理工大学",
+  "campus": "良乡校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.7281796,
+    116.1631521
+   ],
+   "heading": 178.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "北理工 北理 beijingligongdaxue bjlgdx liangxiangxiaoqu beiligong blg beili bl",
+  "letter": "B"
+ },
+ {
+  "id": "c0830015f",
+  "name": "北京理工大学",
+  "campus": "中关村校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9579354,
+    116.3095714
+   ],
+   "heading": 0.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "北理工 北理 beijingligongdaxue bjlgdx zhongguancunxiaoqu beiligong blg beili bl",
+  "letter": "B"
+ },
+ {
+  "id": "c5e410d3b",
+  "name": "北京师范大学",
+  "campus": "海淀校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.960181,
+    116.3579627
+   ],
+   "heading": 177.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "北师大 beijingshifandaxue bjsfdx haidianxiaoqu beishida bsd",
+  "letter": "B"
+ },
+ {
+  "id": "cc7485c81",
+  "name": "北京师范大学",
+  "campus": "海淀校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9601747,
+    116.3566183
+   ],
+   "heading": 175.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "北师大 beijingshifandaxue bjsfdx haidianxiaoqu beishida bsd",
+  "letter": "B"
+ },
+ {
+  "id": "c6c7ebdc3",
+  "name": "北京师范大学",
+  "campus": "珠海校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.3527084,
+    113.5371978
+   ],
+   "heading": 21.0,
+   "straight": 84.49,
+   "radius": 31.31
+  },
+  "accuracy": "estimated",
+  "keywords": "北师大 beijingshifandaxue bjsfdx zhuhaixiaoqu beishida bsd",
+  "letter": "B"
+ },
+ {
+  "id": "cf577ec79",
+  "name": "北京师范大学",
+  "campus": "珠海校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.3514544,
+    113.5312025
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "北师大 beijingshifandaxue bjsfdx zhuhaixiaoqu beishida bsd",
+  "letter": "B"
+ },
+ {
+  "id": "cd6b959e4",
+  "name": "成都信息工程大学",
+  "campus": "航空港校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.583073,
+    103.9839864
+   ],
+   "heading": 3.0,
+   "straight": 76.1,
+   "radius": 47.82
+  },
+  "keywords": "成信大 成信 chengduxinxigongchengdaxue cdxxgcdx hangkonggangxiaoqu chengxinda cxd chengxin cx",
+  "letter": "C"
+ },
+ {
+  "id": "c7ff6e3a0",
+  "name": "成都信息工程大学",
+  "campus": "航空港校区 · 第二田径场",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5859255,
+    103.9850955
+   ],
+   "heading": 168.0,
+   "straight": 72.37,
+   "radius": 33.63
+  },
+  "keywords": "成信大 成信 chengduxinxigongchengdaxue cdxxgcdx hangkonggangxiaoqu chengxinda cxd chengxin cx",
+  "letter": "C"
+ },
+ {
+  "id": "cdaab875e",
+  "name": "成都信息工程大学",
+  "campus": "龙泉驿校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6094717,
+    104.3034802
+   ],
+   "heading": 116.0,
+   "straight": 92.07,
+   "radius": 44.12
+  },
+  "keywords": "成信大 成信 chengduxinxigongchengdaxue cdxxgcdx longquanyixiaoqu chengxinda cxd chengxin cx",
+  "letter": "C"
+ },
+ {
+  "id": "c7b39cdf8",
+  "name": "成都中医药大学",
+  "campus": "温江校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6844102,
+    103.8050512
+   ],
+   "heading": 0.0,
+   "straight": 69.31,
+   "radius": 40.23
+  },
+  "keywords": "成中医 chengduzhongyiyaodaxue cdzyydx wenjiangxiaoqu chengzhongyi czy",
+  "letter": "C"
+ },
+ {
+  "id": "cc2249114",
+  "name": "重庆大学",
+  "campus": "虎溪校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    29.5997084,
+    106.2997601
+   ],
+   "heading": 0.0,
+   "straight": 84.89,
+   "radius": 36.41
+  },
+  "keywords": "重大 chongqingdaxue cqdx huxixiaoqu zhongda zd",
+  "letter": "C"
+ },
+ {
+  "id": "c0a4c13eb",
+  "name": "重庆大学",
+  "campus": "两江校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    29.7412163,
+    106.8053754
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "重大 chongqingdaxue cqdx liangjiangxiaoqu zhongda zd",
+  "letter": "C"
+ },
+ {
+  "id": "cedaa3a9b",
+  "name": "重庆大学",
+  "campus": "沙坪坝校区A区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    29.5669779,
+    106.4643094
+   ],
+   "heading": 128.0,
+   "straight": 83.74,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "重大 chongqingdaxue cqdx shapingbaxiaoquAqu zhongda zd",
+  "letter": "C"
+ },
+ {
+  "id": "c9a34e86b",
+  "name": "重庆大学",
+  "campus": "沙坪坝校区B区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    29.5705396,
+    106.4559043
+   ],
+   "heading": 71.0,
+   "straight": 83.75,
+   "radius": 37.26
+  },
+  "accuracy": "estimated",
+  "keywords": "重大 chongqingdaxue cqdx shapingbaxiaoquBqu zhongda zd",
+  "letter": "C"
+ },
+ {
+  "id": "c94392b2c",
+  "name": "大连理工大学",
+  "campus": "开发区校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.0855203,
+    121.8081421
+   ],
+   "heading": 1.0,
+   "straight": 76.03,
+   "radius": 42.96
+  },
+  "keywords": "大工 大连理工 dalianligongdaxue dllgdx kaifaquxiaoqu dagong dg dalianligong dllg",
+  "letter": "D"
+ },
+ {
+  "id": "c74d76546",
+  "name": "大连理工大学",
+  "campus": "凌水校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.8833686,
+    121.5104893
+   ],
+   "heading": 12.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "大工 大连理工 dalianligongdaxue dllgdx lingshuixiaoqu dagong dg dalianligong dllg",
+  "letter": "D"
+ },
+ {
+  "id": "cedde34fc",
+  "name": "大连理工大学",
+  "campus": "凌水校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.876409,
+    121.5253063
+   ],
+   "heading": 0.0,
+   "straight": 83.74,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "大工 大连理工 dalianligongdaxue dllgdx lingshuixiaoqu dagong dg dalianligong dllg",
+  "letter": "D"
+ },
+ {
+  "id": "c81f19948",
+  "name": "大连理工大学",
+  "campus": "盘锦校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.6870047,
+    122.1166983
+   ],
+   "heading": 11.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "大工 大连理工 dalianligongdaxue dllgdx panjinxiaoqu dagong dg dalianligong dllg",
+  "letter": "D"
+ },
+ {
+  "id": "c2fed0806",
+  "name": "电子科技大学",
+  "campus": "清水河校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.7461775,
+    103.9292397
+   ],
+   "heading": 171.0,
+   "straight": 75.86,
+   "radius": 42.49
+  },
+  "keywords": "电子科大 成电 dianzikejidaxue dzkjdx qingshuihexiaoqu dianzikeda dzkd chengdian cd",
+  "letter": "D"
+ },
+ {
+  "id": "c32dc607a",
+  "name": "电子科技大学",
+  "campus": "沙河校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6788266,
+    104.0957292
+   ],
+   "heading": 1.0,
+   "straight": 84.27,
+   "radius": 42.16
+  },
+  "keywords": "电子科大 成电 dianzikejidaxue dzkjdx shahexiaoqu dianzikeda dzkd chengdian cd",
+  "letter": "D"
+ },
+ {
+  "id": "c3ee896a4",
+  "name": "东北大学",
+  "campus": "南湖校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    41.7652694,
+    123.4172039
+   ],
+   "heading": 4.0,
+   "straight": 84.5,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "东北大学 东大 dongbeidaxue dbdx nanhuxiaoqu dongda dd",
+  "letter": "D"
+ },
+ {
+  "id": "ca7e1c71e",
+  "name": "东北大学",
+  "campus": "南湖校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    41.7629078,
+    123.4079296
+   ],
+   "heading": 4.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "东北大学 东大 dongbeidaxue dbdx nanhuxiaoqu dongda dd",
+  "letter": "D"
+ },
+ {
+  "id": "c0abb0df6",
+  "name": "东南大学",
+  "campus": "丁家桥校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    32.0756787,
+    118.7714503
+   ],
+   "heading": 172.0,
+   "straight": 81.88,
+   "radius": 37.64
+  },
+  "accuracy": "estimated",
+  "keywords": "东大 东南 dongnandaxue dndx dingjiaqiaoxiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "c42df06d7",
+  "name": "东南大学",
+  "campus": "九龙湖校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8923261,
+    118.8243202
+   ],
+   "heading": 179.0,
+   "straight": 84.83,
+   "radius": 42.1
+  },
+  "keywords": "东大 东南 dongnandaxue dndx jiulonghuxiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "cdbd6576d",
+  "name": "东南大学",
+  "campus": "九龙湖校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8859164,
+    118.8243469
+   ],
+   "heading": 179.0,
+   "straight": 85.12,
+   "radius": 42.1
+  },
+  "keywords": "东大 东南 dongnandaxue dndx jiulonghuxiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "cacd167fb",
+  "name": "东南大学",
+  "campus": "九龙湖校区 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.883346,
+    118.8101005
+   ],
+   "heading": 176.0,
+   "straight": 76.95,
+   "radius": 42.11
+  },
+  "keywords": "东大 东南 dongnandaxue dndx jiulonghuxiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "c8bc8ac95",
+  "name": "东南大学",
+  "campus": "四牌楼校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    32.0583847,
+    118.787345
+   ],
+   "heading": 6.0,
+   "straight": 48.96,
+   "radius": 39.07
+  },
+  "accuracy": "estimated",
+  "keywords": "东大 东南 dongnandaxue dndx sipailouxiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "c818b6842",
+  "name": "东南大学",
+  "campus": "无锡校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.4724353,
+    120.254155
+   ],
+   "heading": 9.0,
+   "straight": 80.16,
+   "radius": 37.91
+  },
+  "keywords": "东大 东南 dongnandaxue dndx wuxixiaoqu dongda dd dongnan dn",
+  "letter": "D"
+ },
+ {
+  "id": "cd02ea14f",
+  "name": "复旦大学",
+  "campus": "邯郸校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2985032,
+    121.5032299
+   ],
+   "heading": 152.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "复旦 fudandaxue fddx handanxiaoqu fudan fd",
+  "letter": "F"
+ },
+ {
+  "id": "c4927f0f5",
+  "name": "复旦大学",
+  "campus": "邯郸校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2933191,
+    121.4988158
+   ],
+   "heading": 0.0,
+   "straight": 84.49,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "复旦 fudandaxue fddx handanxiaoqu fudan fd",
+  "letter": "F"
+ },
+ {
+  "id": "ca817e619",
+  "name": "复旦大学",
+  "campus": "江湾校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.3364871,
+    121.4979728
+   ],
+   "heading": 15.0,
+   "straight": 84.51,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "复旦 fudandaxue fddx jiangwanxiaoqu fudan fd",
+  "letter": "F"
+ },
+ {
+  "id": "c0fe750f1",
+  "name": "广安职业技术学院",
+  "campus": "",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.4656305,
+    106.6631074
+   ],
+   "heading": 138.0,
+   "straight": 65.23,
+   "radius": 29.42
+  },
+  "keywords": "广安职院 guanganzhiyejishuxueyuan gazyjsxy guanganzhiyuan gazy",
+  "letter": "G"
+ },
+ {
+  "id": "c0a79ad6e",
+  "name": "国防科技大学",
+  "campus": "前沿交叉学科学院",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.1667618,
+    112.9821931
+   ],
+   "heading": 159.0,
+   "straight": 88.23,
+   "radius": 36.12
+  },
+  "keywords": "国防科大 guofangkejidaxue gfkjdx qianyanjiaochaxuekexueyuan guofangkeda gfkd",
+  "letter": "G"
+ },
+ {
+  "id": "cecdb84e1",
+  "name": "国防科技大学",
+  "campus": "外国语学院昆山校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.4085332,
+    120.8849733
+   ],
+   "heading": 167.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "国防科大 guofangkejidaxue gfkjdx waiguoyuxueyuankunshanxiaoqu guofangkeda gfkd",
+  "letter": "G"
+ },
+ {
+  "id": "cea9bd52f",
+  "name": "哈尔滨工业大学",
+  "campus": "二校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    45.7567726,
+    126.6789016
+   ],
+   "heading": 170.0,
+   "straight": 85.29,
+   "radius": 36.58
+  },
+  "keywords": "哈工大 haerbingongyedaxue hebgydx erxiaoqu hagongda hgd",
+  "letter": "H"
+ },
+ {
+  "id": "c537a8d5d",
+  "name": "哈尔滨工业大学",
+  "campus": "深圳校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.5905015,
+    113.9623426
+   ],
+   "heading": 0.0,
+   "straight": 80.66,
+   "radius": 38.62
+  },
+  "keywords": "哈工大 haerbingongyedaxue hebgydx shenzhenxiaoqu hagongda hgd",
+  "letter": "H"
+ },
+ {
+  "id": "ccc49c23f",
+  "name": "哈尔滨工业大学",
+  "campus": "威海校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    37.5287928,
+    122.0743723
+   ],
+   "heading": 27.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "哈工大 haerbingongyedaxue hebgydx weihaixiaoqu hagongda hgd",
+  "letter": "H"
+ },
+ {
+  "id": "c28ce59a8",
+  "name": "哈尔滨工业大学",
+  "campus": "一校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    45.7367756,
+    126.6282003
+   ],
+   "heading": 1.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "哈工大 haerbingongyedaxue hebgydx yixiaoqu hagongda hgd",
+  "letter": "H"
+ },
+ {
+  "id": "c26e689b4",
+  "name": "华东师范大学",
+  "campus": "普陀校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2304611,
+    121.3998284
+   ],
+   "heading": 166.0,
+   "straight": 88.21,
+   "radius": 35.71
+  },
+  "keywords": "华师大 华东师大 huadongshifandaxue hdsfdx putuoxiaoqu huashida hsd huadongshida hdsd",
+  "letter": "H"
+ },
+ {
+  "id": "cbfefd80e",
+  "name": "华东师范大学",
+  "campus": "普陀校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2253826,
+    121.3994086
+   ],
+   "heading": 2.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "华师大 华东师大 huadongshifandaxue hdsfdx putuoxiaoqu huashida hsd huadongshida hdsd",
+  "letter": "H"
+ },
+ {
+  "id": "c8bff7ad7",
+  "name": "华南理工大学",
+  "campus": "大学城校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0523791,
+    113.3972006
+   ],
+   "heading": 8.0,
+   "straight": 90.91,
+   "radius": 35.19
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx daxuechengxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c12f62b6d",
+  "name": "华南理工大学",
+  "campus": "大学城校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0479177,
+    113.3985072
+   ],
+   "heading": 168.0,
+   "straight": 90.88,
+   "radius": 35.22
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx daxuechengxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "cc72725a3",
+  "name": "华南理工大学",
+  "campus": "广州国际校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0179067,
+    113.3986544
+   ],
+   "heading": 157.0,
+   "straight": 90.72,
+   "radius": 35.32
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx guangzhouguojixiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c5e2e7419",
+  "name": "华南理工大学",
+  "campus": "广州国际校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0115446,
+    113.3977957
+   ],
+   "heading": 158.0,
+   "straight": 87.72,
+   "radius": 35.25
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx guangzhouguojixiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c642be7b8",
+  "name": "华南理工大学",
+  "campus": "五山校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.1698437,
+    113.3348776
+   ],
+   "heading": 151.0,
+   "straight": 88.89,
+   "radius": 34.64
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx wushanxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "cfd22b602",
+  "name": "华南理工大学",
+  "campus": "五山校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.1541538,
+    113.3352475
+   ],
+   "heading": 144.0,
+   "straight": 86.13,
+   "radius": 33.32
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx wushanxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c8a258694",
+  "name": "华南理工大学",
+  "campus": "五山校区 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.15351,
+    113.3474156
+   ],
+   "heading": 89.0,
+   "straight": 41.25,
+   "radius": 22.87
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx wushanxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c14411337",
+  "name": "华南理工大学",
+  "campus": "五山校区 · 操场 4",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.1515797,
+    113.3438366
+   ],
+   "heading": 5.0,
+   "straight": 88.96,
+   "radius": 34.63
+  },
+  "keywords": "华工 华南理工 huananligongdaxue hnlgdx wushanxiaoqu huagong hg huananligong hnlg",
+  "letter": "H"
+ },
+ {
+  "id": "c7a86ea06",
+  "name": "华中科技大学",
+  "campus": "同济医学院",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5860068,
+    114.25576
+   ],
+   "heading": 54.0,
+   "straight": 83.71,
+   "radius": 36.37
+  },
+  "keywords": "华科 华中科大 huazhongkejidaxue hzkjdx tongjiyixueyuan huake hk huazhongkeda hzkd",
+  "letter": "H"
+ },
+ {
+  "id": "c3dc72efb",
+  "name": "华中科技大学",
+  "campus": "主校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5194042,
+    114.4245351
+   ],
+   "heading": 14.0,
+   "straight": 87.22,
+   "radius": 34.83
+  },
+  "keywords": "华科 华中科大 huazhongkejidaxue hzkjdx zhuxiaoqu huake hk huazhongkeda hzkd",
+  "letter": "H"
+ },
+ {
+  "id": "ca4ce7f41",
+  "name": "华中科技大学",
+  "campus": "主校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.515217,
+    114.4257682
+   ],
+   "heading": 5.0,
+   "straight": 86.66,
+   "radius": 35.14
+  },
+  "keywords": "华科 华中科大 huazhongkejidaxue hzkjdx zhuxiaoqu huake hk huazhongkeda hzkd",
+  "letter": "H"
+ },
+ {
+  "id": "cd3c94fd7",
+  "name": "华中科技大学",
+  "campus": "主校区 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5149409,
+    114.4009623
+   ],
+   "heading": 171.0,
+   "straight": 87.3,
+   "radius": 34.79
+  },
+  "keywords": "华科 华中科大 huazhongkejidaxue hzkjdx zhuxiaoqu huake hk huazhongkeda hzkd",
+  "letter": "H"
+ },
+ {
+  "id": "c4dadda74",
+  "name": "华中科技大学",
+  "campus": "主校区 · 操场 4",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5117259,
+    114.4140143
+   ],
+   "heading": 5.0,
+   "straight": 86.67,
+   "radius": 35.14
+  },
+  "keywords": "华科 华中科大 huazhongkejidaxue hzkjdx zhuxiaoqu huake hk huazhongkeda hzkd",
+  "letter": "H"
+ },
+ {
+  "id": "cf68d235d",
+  "name": "湖南大学",
+  "campus": "财院校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.200881,
+    112.9268329
+   ],
+   "heading": 177.0,
+   "straight": 83.76,
+   "radius": 38.92
+  },
+  "accuracy": "estimated",
+  "keywords": "湖大 hunandaxue hndx caiyuanxiaoqu huda hd",
+  "letter": "H"
+ },
+ {
+  "id": "ce9ecda71",
+  "name": "湖南大学",
+  "campus": "主校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.1837927,
+    112.9400508
+   ],
+   "heading": 178.0,
+   "straight": 87.2,
+   "radius": 35.76
+  },
+  "keywords": "湖大 hunandaxue hndx zhuxiaoqu huda hd",
+  "letter": "H"
+ },
+ {
+  "id": "c0edc3301",
+  "name": "吉林大学",
+  "campus": "南湖校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    43.8443352,
+    125.2900463
+   ],
+   "heading": 89.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "吉大 jilindaxue jldx nanhuxiaoqu jida jd",
+  "letter": "J"
+ },
+ {
+  "id": "c15ce4417",
+  "name": "吉林大学",
+  "campus": "南岭校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    43.8552667,
+    125.3324856
+   ],
+   "heading": 179.0,
+   "straight": 80.08,
+   "radius": 37.4
+  },
+  "keywords": "吉大 jilindaxue jldx nanlingxiaoqu jida jd",
+  "letter": "J"
+ },
+ {
+  "id": "c0051d617",
+  "name": "兰州大学",
+  "campus": "盘旋路校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.0461748,
+    103.8592155
+   ],
+   "heading": 15.0,
+   "straight": 85.13,
+   "radius": 41.38
+  },
+  "keywords": "兰大 lanzhoudaxue lzdx panxuanluxiaoqu landa ld",
+  "letter": "L"
+ },
+ {
+  "id": "cda530112",
+  "name": "兰州大学",
+  "campus": "榆中校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    35.9465648,
+    104.1485815
+   ],
+   "heading": 179.0,
+   "straight": 69.79,
+   "radius": 43.93
+  },
+  "keywords": "兰大 lanzhoudaxue lzdx yuzhongxiaoqu landa ld",
+  "letter": "L"
+ },
+ {
+  "id": "c435a50a8",
+  "name": "兰州大学",
+  "campus": "榆中校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    35.9451135,
+    104.1602583
+   ],
+   "heading": 179.0,
+   "straight": 80.28,
+   "radius": 46.24
+  },
+  "keywords": "兰大 lanzhoudaxue lzdx yuzhongxiaoqu landa ld",
+  "letter": "L"
+ },
+ {
+  "id": "c807b6302",
+  "name": "南京大学",
+  "campus": "鼓楼校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    32.0589696,
+    118.773696
+   ],
+   "heading": 173.0,
+   "straight": 87.64,
+   "radius": 39.94
+  },
+  "keywords": "南大 nanjingdaxue njdx gulouxiaoqu nanda nd",
+  "letter": "N"
+ },
+ {
+  "id": "c9363dd55",
+  "name": "南京大学",
+  "campus": "仙林校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    32.1226155,
+    118.9479421
+   ],
+   "heading": 175.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "南大 nanjingdaxue njdx xianlinxiaoqu nanda nd",
+  "letter": "N"
+ },
+ {
+  "id": "c0a6a8cef",
+  "name": "南京大学",
+  "campus": "仙林校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    32.1140542,
+    118.9526612
+   ],
+   "heading": 171.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "南大 nanjingdaxue njdx xianlinxiaoqu nanda nd",
+  "letter": "N"
+ },
+ {
+  "id": "ccda0429f",
+  "name": "南开大学",
+  "campus": "八里台校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.1044719,
+    117.1634227
+   ],
+   "heading": 90.0,
+   "straight": 81.54,
+   "radius": 39.34
+  },
+  "keywords": "南开 nankaidaxue nkdx balitaixiaoqu nankai nk",
+  "letter": "N"
+ },
+ {
+  "id": "c90fd1be3",
+  "name": "南开大学",
+  "campus": "滨海校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.863041,
+    117.4428041
+   ],
+   "heading": 176.0,
+   "straight": 84.5,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "南开 nankaidaxue nkdx binhaixiaoqu nankai nk",
+  "letter": "N"
+ },
+ {
+  "id": "c799dfd70",
+  "name": "南开大学",
+  "campus": "津南校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.9911161,
+    117.3435902
+   ],
+   "heading": 172.0,
+   "straight": 86.26,
+   "radius": 36.11
+  },
+  "keywords": "南开 nankaidaxue nkdx jinnanxiaoqu nankai nk",
+  "letter": "N"
+ },
+ {
+  "id": "ce094acca",
+  "name": "南开大学",
+  "campus": "津南校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.9847288,
+    117.3322306
+   ],
+   "heading": 15.0,
+   "straight": 84.05,
+   "radius": 36.79
+  },
+  "keywords": "南开 nankaidaxue nkdx jinnanxiaoqu nankai nk",
+  "letter": "N"
+ },
+ {
+  "id": "c47f01509",
+  "name": "南宁学院",
+  "campus": "",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.7549223,
+    108.4472599
+   ],
+   "heading": 7.0,
+   "straight": 75.53,
+   "radius": 36.93
+  },
+  "keywords": "南宁 nanningxueyuan nnxy nanning nn",
+  "letter": "N"
+ },
+ {
+  "id": "c5ad3d4bd",
+  "name": "清华大学",
+  "campus": "校本部 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.0084311,
+    116.3156838
+   ],
+   "heading": 175.0,
+   "straight": 84.93,
+   "radius": 36.09
+  },
+  "keywords": "清华 qinghuadaxue qhdx jiaobenbu qinghua qh",
+  "letter": "Q"
+ },
+ {
+  "id": "cc3da8507",
+  "name": "清华大学",
+  "campus": "校本部 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.0044543,
+    116.3261308
+   ],
+   "heading": 178.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "清华 qinghuadaxue qhdx jiaobenbu qinghua qh",
+  "letter": "Q"
+ },
+ {
+  "id": "cb4ddb591",
+  "name": "清华大学",
+  "campus": "校本部 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.0037906,
+    116.31622
+   ],
+   "heading": 176.0,
+   "straight": 87.52,
+   "radius": 34.18
+  },
+  "keywords": "清华 qinghuadaxue qhdx jiaobenbu qinghua qh",
+  "letter": "Q"
+ },
+ {
+  "id": "c2ab92032",
+  "name": "清华大学",
+  "campus": "校本部 · 操场 4",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9947806,
+    116.3171291
+   ],
+   "heading": 87.0,
+   "straight": 69.59,
+   "radius": 30.11
+  },
+  "accuracy": "estimated",
+  "keywords": "清华 qinghuadaxue qhdx jiaobenbu qinghua qh",
+  "letter": "Q"
+ },
+ {
+  "id": "c3943aeed",
+  "name": "清华大学",
+  "campus": "深圳国际研究生院",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.5940831,
+    113.962363
+   ],
+   "heading": 0.0,
+   "straight": 80.66,
+   "radius": 38.62
+  },
+  "keywords": "清华 qinghuadaxue qhdx shenzhenguojiyanjiushengyuan qinghua qh",
+  "letter": "Q"
+ },
+ {
+  "id": "c7592315b",
+  "name": "山东大学",
+  "campus": "趵突泉校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.6504601,
+    117.0126974
+   ],
+   "heading": 179.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "山大 shandongdaxue sddx baotuquanxiaoqu shanda sd",
+  "letter": "S"
+ },
+ {
+  "id": "cdffb0f6b",
+  "name": "山东大学",
+  "campus": "千佛山校区南校园",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.6463842,
+    117.021628
+   ],
+   "heading": 0.0,
+   "straight": 84.49,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "山大 shandongdaxue sddx qianfoshanxiaoqunanxiaoyuan shanda sd",
+  "letter": "S"
+ },
+ {
+  "id": "cba89bcbe",
+  "name": "山东大学",
+  "campus": "青岛校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.360962,
+    120.6800532
+   ],
+   "heading": 1.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "山大 shandongdaxue sddx qingdaoxiaoqu shanda sd",
+  "letter": "S"
+ },
+ {
+  "id": "cc585f400",
+  "name": "山东大学",
+  "campus": "威海校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    37.5323616,
+    122.0528951
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "山大 shandongdaxue sddx weihaixiaoqu shanda sd",
+  "letter": "S"
+ },
+ {
+  "id": "c13ed106c",
+  "name": "山东大学",
+  "campus": "中心校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.6776891,
+    117.0528678
+   ],
+   "heading": 179.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "山大 shandongdaxue sddx zhongxinxiaoqu shanda sd",
+  "letter": "S"
+ },
+ {
+  "id": "c9cb8d7cb",
+  "name": "上海交通大学",
+  "campus": "闵行校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.0323162,
+    121.43209
+   ],
+   "heading": 159.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "上交 交大 shanghaijiaotongdaxue shjtdx minxingxiaoqu shangjiao sj jiaoda jd",
+  "letter": "S"
+ },
+ {
+  "id": "c05b18671",
+  "name": "上海交通大学",
+  "campus": "闵行校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.0224519,
+    121.4289771
+   ],
+   "heading": 168.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "上交 交大 shanghaijiaotongdaxue shjtdx minxingxiaoqu shangjiao sj jiaoda jd",
+  "letter": "S"
+ },
+ {
+  "id": "c72b6b6e7",
+  "name": "上海交通大学",
+  "campus": "闵行校区 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.0211521,
+    121.4236589
+   ],
+   "heading": 160.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "上交 交大 shanghaijiaotongdaxue shjtdx minxingxiaoqu shangjiao sj jiaoda jd",
+  "letter": "S"
+ },
+ {
+  "id": "c7702b8c8",
+  "name": "上海交通大学",
+  "campus": "徐汇校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2000625,
+    121.4279379
+   ],
+   "heading": 1.0,
+   "straight": 73.87,
+   "radius": 46.03
+  },
+  "keywords": "上交 交大 shanghaijiaotongdaxue shjtdx xuhuixiaoqu shangjiao sj jiaoda jd",
+  "letter": "S"
+ },
+ {
+  "id": "cae0e1c9b",
+  "name": "四川大学",
+  "campus": "华西校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6422974,
+    104.0648475
+   ],
+   "heading": 178.0,
+   "straight": 85.51,
+   "radius": 40.83
+  },
+  "keywords": "川大 sichuandaxue scdx huaxixiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "cb3611b5d",
+  "name": "四川大学",
+  "campus": "江安校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5558141,
+    103.9948971
+   ],
+   "heading": 165.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "川大 sichuandaxue scdx jianganxiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "cf4a963ed",
+  "name": "四川大学",
+  "campus": "望江校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.636102,
+    104.0808689
+   ],
+   "heading": 61.0,
+   "straight": 66.45,
+   "radius": 39.34
+  },
+  "accuracy": "estimated",
+  "keywords": "川大 sichuandaxue scdx wangjiangxiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "c6da03257",
+  "name": "四川大学",
+  "campus": "望江校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6354552,
+    104.0858211
+   ],
+   "heading": 21.0,
+   "straight": 84.01,
+   "radius": 39.37
+  },
+  "keywords": "川大 sichuandaxue scdx wangjiangxiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "c1aa702c1",
+  "name": "四川大学",
+  "campus": "望江校区 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6335785,
+    104.083744
+   ],
+   "heading": 23.0,
+   "straight": 82.59,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "川大 sichuandaxue scdx wangjiangxiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "c84c39762",
+  "name": "四川大学",
+  "campus": "望江校区 · 操场 4",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.6306446,
+    104.0822675
+   ],
+   "heading": 22.0,
+   "straight": 83.28,
+   "radius": 41.28
+  },
+  "keywords": "川大 sichuandaxue scdx wangjiangxiaoqu chuanda cd",
+  "letter": "S"
+ },
+ {
+  "id": "ce571ce7e",
+  "name": "四川邮电职业技术学院",
+  "campus": "",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.621227,
+    104.1211075
+   ],
+   "heading": 171.0,
+   "straight": 79.41,
+   "radius": 42.78
+  },
+  "keywords": "四川邮电 sichuanyoudianzhiyejishuxueyuan scydzyjsxy sichuanyoudian scyd",
+  "letter": "S"
+ },
+ {
+  "id": "c0fdbb202",
+  "name": "唐山工业职业技术大学",
+  "campus": "",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.2017524,
+    118.5677518
+   ],
+   "heading": 172.0,
+   "straight": 74.04,
+   "radius": 32.06
+  },
+  "keywords": "唐山工业 tangshangongyezhiyejishudaxue tsgyzyjsdx tangshangongye tsgy",
+  "letter": "T"
+ },
+ {
+  "id": "c53dbbb40",
+  "name": "天津大学",
+  "campus": "北洋园校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.0014169,
+    117.3148258
+   ],
+   "heading": 0.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "天大 tianjindaxue tjdx beiyangyuanxiaoqu tianda td",
+  "letter": "T"
+ },
+ {
+  "id": "ccad2eafa",
+  "name": "天津大学",
+  "campus": "北洋园校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    38.9918466,
+    117.3149802
+   ],
+   "heading": 0.0,
+   "straight": 78.45,
+   "radius": 39.38
+  },
+  "accuracy": "estimated",
+  "keywords": "天大 tianjindaxue tjdx beiyangyuanxiaoqu tianda td",
+  "letter": "T"
+ },
+ {
+  "id": "c4315123e",
+  "name": "天津大学",
+  "campus": "福州国际联合学院",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    25.8924185,
+    119.5601473
+   ],
+   "heading": 169.0,
+   "straight": 83.77,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "天大 tianjindaxue tjdx fuzhouguojilianhexueyuan tianda td",
+  "letter": "T"
+ },
+ {
+  "id": "ce19af5f6",
+  "name": "天津大学",
+  "campus": "卫津路校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.1105536,
+    117.1720816
+   ],
+   "heading": 0.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "天大 tianjindaxue tjdx weijinluxiaoqu tianda td",
+  "letter": "T"
+ },
+ {
+  "id": "c7893a44c",
+  "name": "天津大学",
+  "campus": "卫津路校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.1105443,
+    117.170941
+   ],
+   "heading": 0.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "天大 tianjindaxue tjdx weijinluxiaoqu tianda td",
+  "letter": "T"
+ },
+ {
+  "id": "c56fd8fdc",
+  "name": "同济大学",
+  "campus": "沪西校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2737028,
+    121.3848768
+   ],
+   "heading": 169.0,
+   "straight": 83.77,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "同济 tongjidaxue tjdx huxixiaoqu tongji tj",
+  "letter": "T"
+ },
+ {
+  "id": "ce622c29e",
+  "name": "同济大学",
+  "campus": "嘉定校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2902379,
+    121.2115671
+   ],
+   "heading": 34.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "同济 tongjidaxue tjdx jiadingxiaoqu tongji tj",
+  "letter": "T"
+ },
+ {
+  "id": "c69df308c",
+  "name": "同济大学",
+  "campus": "四平路校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2821116,
+    121.499435
+   ],
+   "heading": 23.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "同济 tongjidaxue tjdx sipingluxiaoqu tongji tj",
+  "letter": "T"
+ },
+ {
+  "id": "cf0d66136",
+  "name": "同济大学",
+  "campus": "四平路校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.2818133,
+    121.4935447
+   ],
+   "heading": 21.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "同济 tongjidaxue tjdx sipingluxiaoqu tongji tj",
+  "letter": "T"
+ },
+ {
+  "id": "cfbedc70a",
+  "name": "武汉大学",
+  "campus": "校本部 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5458445,
+    114.3624799
+   ],
+   "heading": 173.0,
+   "straight": 88.57,
+   "radius": 35.28
+  },
+  "keywords": "武大 wuhandaxue whdx jiaobenbu wuda wd",
+  "letter": "W"
+ },
+ {
+  "id": "c62e496b0",
+  "name": "武汉大学",
+  "campus": "校本部 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5410131,
+    114.3607487
+   ],
+   "heading": 174.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "武大 wuhandaxue whdx jiaobenbu wuda wd",
+  "letter": "W"
+ },
+ {
+  "id": "c15e3a626",
+  "name": "武汉大学",
+  "campus": "校本部 · 操场 3",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5403333,
+    114.3551087
+   ],
+   "heading": 171.0,
+   "straight": 87.59,
+   "radius": 35.7
+  },
+  "keywords": "武大 wuhandaxue whdx jiaobenbu wuda wd",
+  "letter": "W"
+ },
+ {
+  "id": "c8b873385",
+  "name": "武汉大学",
+  "campus": "校本部 · 操场 4",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5300102,
+    114.3557094
+   ],
+   "heading": 0.0,
+   "straight": 89.18,
+   "radius": 34.8
+  },
+  "keywords": "武大 wuhandaxue whdx jiaobenbu wuda wd",
+  "letter": "W"
+ },
+ {
+  "id": "c77be2f72",
+  "name": "武汉大学",
+  "campus": "医学部",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5577018,
+    114.3475484
+   ],
+   "heading": 88.0,
+   "straight": 88.44,
+   "radius": 35.16
+  },
+  "keywords": "武大 wuhandaxue whdx yixuebu wuda wd",
+  "letter": "W"
+ },
+ {
+  "id": "c3da8dd77",
+  "name": "厦门大学",
+  "campus": "思明校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.4378304,
+    118.0903826
+   ],
+   "heading": 25.0,
+   "straight": 84.65,
+   "radius": 36.32
+  },
+  "keywords": "厦大 xiamendaxue xmdx simingxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "ca4a18ccd",
+  "name": "厦门大学",
+  "campus": "思明校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.4361265,
+    118.09276
+   ],
+   "heading": 100.0,
+   "straight": 88.49,
+   "radius": 33.77
+  },
+  "keywords": "厦大 xiamendaxue xmdx simingxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "cbc875d95",
+  "name": "厦门大学",
+  "campus": "翔安校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.6122246,
+    118.2979057
+   ],
+   "heading": 0.0,
+   "straight": 85.03,
+   "radius": 36.77
+  },
+  "keywords": "厦大 xiamendaxue xmdx xianganxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "c258e0c2f",
+  "name": "厦门大学",
+  "campus": "翔安校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.6117991,
+    118.313945
+   ],
+   "heading": 0.0,
+   "straight": 85.03,
+   "radius": 36.77
+  },
+  "keywords": "厦大 xiamendaxue xmdx xianganxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "c22e1f23b",
+  "name": "厦门大学",
+  "campus": "漳州校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.3764929,
+    118.0412366
+   ],
+   "heading": 0.0,
+   "straight": 85.54,
+   "radius": 36.85
+  },
+  "keywords": "厦大 xiamendaxue xmdx zhangzhouxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "cbbe8a381",
+  "name": "厦门大学",
+  "campus": "漳州校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    24.3641541,
+    118.0442457
+   ],
+   "heading": 6.0,
+   "straight": 71.05,
+   "radius": 33.62
+  },
+  "keywords": "厦大 xiamendaxue xmdx zhangzhouxiaoqu shada sd",
+  "letter": "X"
+ },
+ {
+  "id": "c3b2a5f74",
+  "name": "西安交通大学",
+  "campus": "创新港校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.2588239,
+    108.6498605
+   ],
+   "heading": 59.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "西交 西安交大 xianjiaotongdaxue xajtdx chuangxingangxiaoqu xijiao xj xianjiaoda xajd",
+  "letter": "X"
+ },
+ {
+  "id": "c4add9b4f",
+  "name": "西安交通大学",
+  "campus": "兴庆校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.2478995,
+    108.9814188
+   ],
+   "heading": 0.0,
+   "straight": 84.49,
+   "radius": 39.04
+  },
+  "accuracy": "estimated",
+  "keywords": "西交 西安交大 xianjiaotongdaxue xajtdx xingqingxiaoqu xijiao xj xianjiaoda xajd",
+  "letter": "X"
+ },
+ {
+  "id": "cd9d3350a",
+  "name": "西安交通大学",
+  "campus": "雁塔校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.217093,
+    108.9320906
+   ],
+   "heading": 1.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "西交 西安交大 xianjiaotongdaxue xajtdx yantaxiaoqu xijiao xj xianjiaoda xajd",
+  "letter": "X"
+ },
+ {
+  "id": "c9bb1f8d6",
+  "name": "西北工业大学",
+  "campus": "长安校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.0381568,
+    108.7643528
+   ],
+   "heading": 2.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "西工大 xibeigongyedaxue xbgydx changanxiaoqu xigongda xgd",
+  "letter": "X"
+ },
+ {
+  "id": "c02b8a96c",
+  "name": "西北工业大学",
+  "campus": "长安校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.0338178,
+    108.7565838
+   ],
+   "heading": 3.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "西工大 xibeigongyedaxue xbgydx changanxiaoqu xigongda xgd",
+  "letter": "X"
+ },
+ {
+  "id": "c9bfbd733",
+  "name": "西北工业大学",
+  "campus": "友谊校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.2479867,
+    108.9141461
+   ],
+   "heading": 0.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "西工大 xibeigongyedaxue xbgydx youyixiaoqu xigongda xgd",
+  "letter": "X"
+ },
+ {
+  "id": "c1b0bde90",
+  "name": "西北农林科技大学",
+  "campus": "北校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.2903663,
+    108.0671154
+   ],
+   "heading": 0.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "西农 西北农林 xibeinonglinkejidaxue xbnlkjdx beixiaoqu xinong xn xibeinonglin xbnl",
+  "letter": "X"
+ },
+ {
+  "id": "cb5634f01",
+  "name": "西北农林科技大学",
+  "campus": "南校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    34.2593485,
+    108.0634301
+   ],
+   "heading": 178.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "西农 西北农林 xibeinonglinkejidaxue xbnlkjdx nanxiaoqu xinong xn xibeinonglin xbnl",
+  "letter": "X"
+ },
+ {
+  "id": "cf9140e93",
+  "name": "浙江大学",
+  "campus": "海宁国际校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.5244737,
+    120.7232861
+   ],
+   "heading": 1.0,
+   "straight": 81.05,
+   "radius": 43.66
+  },
+  "keywords": "浙大 zhejiangdaxue zjdx hainingguojixiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c319bf269",
+  "name": "浙江大学",
+  "campus": "华家池校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.2703747,
+    120.1905818
+   ],
+   "heading": 177.0,
+   "straight": 65.97,
+   "radius": 39.33
+  },
+  "accuracy": "estimated",
+  "keywords": "浙大 zhejiangdaxue zjdx huajiachixiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c1cfbf046",
+  "name": "浙江大学",
+  "campus": "宁波国际科创中心",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    29.8129328,
+    121.5689082
+   ],
+   "heading": 15.0,
+   "straight": 80.73,
+   "radius": 38.72
+  },
+  "keywords": "浙大 zhejiangdaxue zjdx ningboguojikechuangzhongxin zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "cf55b322d",
+  "name": "浙江大学",
+  "campus": "西溪校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.2787101,
+    120.134282
+   ],
+   "heading": 4.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "浙大 zhejiangdaxue zjdx xixixiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c3cedada0",
+  "name": "浙江大学",
+  "campus": "玉泉校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.2658148,
+    120.1196996
+   ],
+   "heading": 20.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "浙大 zhejiangdaxue zjdx yuquanxiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c2a6525be",
+  "name": "浙江大学",
+  "campus": "舟山校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.0016698,
+    122.1613268
+   ],
+   "heading": 163.0,
+   "straight": 84.49,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "浙大 zhejiangdaxue zjdx zhoushanxiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c578fb00a",
+  "name": "浙江大学",
+  "campus": "紫金港校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.3075707,
+    120.0784595
+   ],
+   "heading": 169.0,
+   "straight": 76.47,
+   "radius": 38.0
+  },
+  "keywords": "浙大 zhejiangdaxue zjdx zijingangxiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "cce86e1b0",
+  "name": "浙江大学",
+  "campus": "紫金港校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    30.3073704,
+    120.0770747
+   ],
+   "heading": 170.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "浙大 zhejiangdaxue zjdx zijingangxiaoqu zheda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c7cc6b489",
+  "name": "中国海洋大学",
+  "campus": "崂山校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.1660223,
+    120.494031
+   ],
+   "heading": 2.0,
+   "straight": 87.99,
+   "radius": 35.31
+  },
+  "keywords": "海大 中海大 zhongguohaiyangdaxue zghydx laoshanxiaoqu haida hd zhonghaida zhd",
+  "letter": "Z"
+ },
+ {
+  "id": "ce5cfe533",
+  "name": "中国海洋大学",
+  "campus": "崂山校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.1631465,
+    120.4985986
+   ],
+   "heading": 5.0,
+   "straight": 86.8,
+   "radius": 35.68
+  },
+  "keywords": "海大 中海大 zhongguohaiyangdaxue zghydx laoshanxiaoqu haida hd zhonghaida zhd",
+  "letter": "Z"
+ },
+ {
+  "id": "cfbb2f279",
+  "name": "中国海洋大学",
+  "campus": "鱼山校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    36.063865,
+    120.3311051
+   ],
+   "heading": 61.0,
+   "straight": 70.9,
+   "radius": 33.53
+  },
+  "keywords": "海大 中海大 zhongguohaiyangdaxue zghydx yushanxiaoqu haida hd zhonghaida zhd",
+  "letter": "Z"
+ },
+ {
+  "id": "c09c42df5",
+  "name": "中国科学技术大学",
+  "campus": "东校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8384892,
+    117.2614775
+   ],
+   "heading": 176.0,
+   "straight": 84.51,
+   "radius": 36.65
+  },
+  "keywords": "中科大 科大 zhongguokexuejishudaxue zgkxjsdx dongxiaoqu zhongkeda zkd keda kd",
+  "letter": "Z"
+ },
+ {
+  "id": "cdbd7d8bd",
+  "name": "中国科学技术大学",
+  "campus": "南校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8228572,
+    117.278125
+   ],
+   "heading": 2.0,
+   "straight": 84.5,
+   "radius": 36.67
+  },
+  "keywords": "中科大 科大 zhongguokexuejishudaxue zgkxjsdx nanxiaoqu zhongkeda zkd keda kd",
+  "letter": "Z"
+ },
+ {
+  "id": "ce9e09a23",
+  "name": "中国科学技术大学",
+  "campus": "太湖路校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8319312,
+    117.2952382
+   ],
+   "heading": 177.0,
+   "straight": 84.48,
+   "radius": 36.67
+  },
+  "keywords": "中科大 科大 zhongguokexuejishudaxue zgkxjsdx taihuluxiaoqu zhongkeda zkd keda kd",
+  "letter": "Z"
+ },
+ {
+  "id": "cea096d84",
+  "name": "中国科学技术大学",
+  "campus": "西校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    31.8413328,
+    117.2470625
+   ],
+   "heading": 179.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中科大 科大 zhongguokexuejishudaxue zgkxjsdx xixiaoqu zhongkeda zkd keda kd",
+  "letter": "Z"
+ },
+ {
+  "id": "c0c3bede0",
+  "name": "中国农业大学",
+  "campus": "西校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    40.0283465,
+    116.2765274
+   ],
+   "heading": 146.0,
+   "straight": 84.48,
+   "radius": 35.59
+  },
+  "keywords": "中农 农大 zhongguonongyedaxue zgnydx xixiaoqu zhongnong zn nongda nd",
+  "letter": "Z"
+ },
+ {
+  "id": "cf3a60484",
+  "name": "中国人民大学",
+  "campus": "通州校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9069715,
+    116.7345451
+   ],
+   "heading": 0.0,
+   "straight": 84.71,
+   "radius": 40.79
+  },
+  "keywords": "人大 人民大学 zhongguorenmindaxue zgrmdx tongzhouxiaoqu renda rd renmindaxue rmdx",
+  "letter": "Z"
+ },
+ {
+  "id": "cbfef745b",
+  "name": "中国人民大学",
+  "campus": "中关村校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9682453,
+    116.3059174
+   ],
+   "heading": 175.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "人大 人民大学 zhongguorenmindaxue zgrmdx zhongguancunxiaoqu renda rd renmindaxue rmdx",
+  "letter": "Z"
+ },
+ {
+  "id": "cd2d49390",
+  "name": "中南大学",
+  "campus": "麓南校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.1641574,
+    112.9332447
+   ],
+   "heading": 178.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中南 zhongnandaxue zndx lunanxiaoqu zhongnan zn",
+  "letter": "Z"
+ },
+ {
+  "id": "c5f1b38ec",
+  "name": "中南大学",
+  "campus": "天心校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.1446577,
+    112.9850556
+   ],
+   "heading": 0.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中南 zhongnandaxue zndx tianxinxiaoqu zhongnan zn",
+  "letter": "Z"
+ },
+ {
+  "id": "cc6126956",
+  "name": "中南大学",
+  "campus": "天心校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.1446444,
+    112.982543
+   ],
+   "heading": 0.0,
+   "straight": 83.75,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中南 zhongnandaxue zndx tianxinxiaoqu zhongnan zn",
+  "letter": "Z"
+ },
+ {
+  "id": "c718c015f",
+  "name": "中南大学",
+  "campus": "湘雅新校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    28.222534,
+    112.9355313
+   ],
+   "heading": 179.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中南 zhongnandaxue zndx xiangyaxinxiaoqu zhongnan zn",
+  "letter": "Z"
+ },
+ {
+  "id": "cc6ba206c",
+  "name": "中山大学",
+  "campus": "广州校区北校园",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.1319106,
+    113.2847466
+   ],
+   "heading": 19.0,
+   "straight": 72.8,
+   "radius": 34.21
+  },
+  "keywords": "中大 zhongshandaxue zsdx guangzhouxiaoqubeixiaoyuan zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "cbac144b5",
+  "name": "中山大学",
+  "campus": "广州校区东校园 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0680472,
+    113.3882527
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "中大 zhongshandaxue zsdx guangzhouxiaoqudongxiaoyuan zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c23c8150f",
+  "name": "中山大学",
+  "campus": "广州校区东校园 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0664342,
+    113.3833969
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "中大 zhongshandaxue zsdx guangzhouxiaoqudongxiaoyuan zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c68d2b1fd",
+  "name": "中山大学",
+  "campus": "广州校区南校园 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.0979183,
+    113.2899797
+   ],
+   "heading": 165.0,
+   "straight": 88.03,
+   "radius": 38.1
+  },
+  "keywords": "中大 zhongshandaxue zsdx guangzhouxiaoqunanxiaoyuan zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "cf1dbe047",
+  "name": "中山大学",
+  "campus": "广州校区南校园 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    23.097889,
+    113.2959541
+   ],
+   "heading": 97.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "中大 zhongshandaxue zsdx guangzhouxiaoqunanxiaoyuan zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c119dcf1c",
+  "name": "中山大学",
+  "campus": "深圳校区 · 操场 1",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.8046107,
+    113.9544657
+   ],
+   "heading": 152.0,
+   "straight": 83.76,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "中大 zhongshandaxue zsdx shenzhenxiaoqu zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c88949ea6",
+  "name": "中山大学",
+  "campus": "深圳校区 · 操场 2",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    22.802304,
+    113.940901
+   ],
+   "heading": 170.0,
+   "straight": 92.59,
+   "radius": 42.5
+  },
+  "keywords": "中大 zhongshandaxue zsdx shenzhenxiaoqu zhongda zd",
+  "letter": "Z"
+ },
+ {
+  "id": "c62b9606d",
+  "name": "中央民族大学",
+  "campus": "丰台校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.8064681,
+    116.1024878
+   ],
+   "heading": 0.0,
+   "straight": 84.48,
+   "radius": 39.05
+  },
+  "accuracy": "estimated",
+  "keywords": "民大 中央民大 zhongyangminzudaxue zymzdx fengtaixiaoqu minda md zhongyangminda zymd",
+  "letter": "Z"
+ },
+ {
+  "id": "c6344ac43",
+  "name": "中央民族大学",
+  "campus": "海淀校区",
+  "geometry": {
+   "type": "stadium",
+   "center": [
+    39.9500428,
+    116.3164473
+   ],
+   "heading": 174.0,
+   "straight": 83.74,
+   "radius": 39.41
+  },
+  "accuracy": "estimated",
+  "keywords": "民大 中央民大 zhongyangminzudaxue zymzdx haidianxiaoqu minda md zhongyangminda zymd",
+  "letter": "Z"
+ }
+]

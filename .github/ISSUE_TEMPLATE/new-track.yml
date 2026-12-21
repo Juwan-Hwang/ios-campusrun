@@ -1,0 +1,42 @@
+name: 贡献新场地
+description: 把你在 CampusRun 里画好的操场加入社区场地库
+title: "新场地："
+labels: ["新场地"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        在 CampusRun 的「我的场地」里点「···」→「贡献到社区」会自动填好下面的内容。
+        提交后机器人会检查数据并自动开一个 PR，维护者合并后就会出现在下个版本的社区场地里。
+  - type: input
+    id: school
+    attributes:
+      label: 学校
+      placeholder: 例如：上海交通大学
+    validations:
+      required: true
+  - type: input
+    id: campus
+    attributes:
+      label: 校区 / 操场
+      placeholder: 可不填
+  - type: textarea
+    id: code
+    attributes:
+      label: 场地分享码
+      description: "CR2: 开头的一行，提交前不要改动"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明
+      placeholder: 例如：在卫星图上对齐了第 1 道内沿
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已在卫星图上核对过，青色线压在跑道内圈
+          required: true

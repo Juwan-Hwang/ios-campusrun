@@ -1,0 +1,61 @@
+name: community track
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  to-pr:
+    if: contains(github.event.issue.labels.*.name, '新场地')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pypinyin
+      - name: 转换 issue
+        id: conv
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY" > /tmp/body.md
+          set +e
+          python tools/issue_to_track.py /tmp/body.md "${{ github.event.issue.number }}" "${{ github.event.issue.user.login }}" > /tmp/out.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          {
+            echo 'msg<<EOF'
+            cat /tmp/out.txt
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+      - name: 开 PR
+        if: steps.conv.outputs.code == '0'
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: community/issue-${{ github.event.issue.number }}
+          title: ${{ steps.conv.outputs.msg }}
+          commit-message: ${{ steps.conv.outputs.msg }}
+          body: |
+            由 #${{ github.event.issue.number }} 自动生成，贡献者 @${{ github.event.issue.user.login }}。
+
+            Closes #${{ github.event.issue.number }}
+          add-paths: community/tracks.json
+      - name: 回复
+        uses: actions/github-script@v7
+        env:
+          CODE: ${{ steps.conv.outputs.code }}
+          MSG: ${{ steps.conv.outputs.msg }}
+          PR: ${{ steps.pr.outputs.pull-request-url }}
+        with:
+          script: |
+            const ok = process.env.CODE === '0';
+            const body = ok
+              ? `谢谢！数据检查通过，已自动开了 PR：${process.env.PR}\n\n维护者合并后，下个版本的社区场地里就能搜到。`
+              : `${process.env.MSG}\n\n修改后编辑这个 issue，机器人会重新检查。`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });

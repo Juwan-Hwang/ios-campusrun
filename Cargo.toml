@@ -1,0 +1,46 @@
+[workspace]
+members = ["crates/campusrun-core", "src-tauri"]
+default-members = ["crates/campusrun-core", "src-tauri"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Juwan <Juwan-Hwang@users.noreply.github.com>"]
+repository = "https://github.com/Juwan-Hwang/ios-campusrun"
+keywords = ["ios", "iphone", "location", "simulation", "tauri"]
+categories = ["command-line-utilities", "simulation"]
+rust-version = "1.85"
+
+
+[workspace.dependencies]
+# 与 iOS 设备通信（替代 pymobiledevice3）。只开用到的功能，TLS 用 ring（不需要 cmake/nasm）
+idevice = { version = "=0.1.68", default-features = false, features = [
+    "ring",
+    "usbmuxd",
+    "core_device_proxy",
+    "tunnel_tcp_stack",
+    "rsd",
+    "xpc",
+    "dvt",
+    "location_simulation",
+    "mobile_image_mounter",
+    "tss",
+    "cryptexd",
+] }
+tokio = { version = "1", default-features = false }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+plist = "1.8"
+base64 = "0.22"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = true
+debug = false
+incremental = false
+
+[profile.dev]
+debug = 1

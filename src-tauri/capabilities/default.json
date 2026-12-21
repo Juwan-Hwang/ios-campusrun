@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口：只需要事件监听；其余都是应用自己的命令",
+  "windows": ["main"],
+  "permissions": ["core:event:default"]
+}

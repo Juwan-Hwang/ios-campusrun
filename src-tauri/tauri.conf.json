@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CampusRun",
+  "version": "0.1.0",
+  "identifier": "io.github.juwanhwang.campusrun",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "category": "Utility",
+    "shortDescription": "iOS 校园跑虚拟定位",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "usbmuxd"
+        ],
+        "section": "utils"
+      }
+    },
+    "longDescription": "通过 USB 给 iPhone（iOS 17+）模拟定位，沿学校操场的标准跑道按真实配速绕圈：插上自动就位、跑步中可实时调整、跑完停在终点。Rust + Tauri，单个可执行文件，无需管理员权限。",
+    "copyright": "© 2026 Juwan",
+    "publisher": "Juwan",
+    "homepage": "https://github.com/Juwan-Hwang/ios-campusrun"
+  }
+}
