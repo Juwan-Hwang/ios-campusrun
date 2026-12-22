@@ -78,7 +78,7 @@
 
 | 离线版 | 多带的内容 |
 | --- | --- |
-| Windows（`-Offline.zip`） | 开发者磁盘镜像（`ddi/`）；Apple 设备驱动 `AppleApplicationSupport64.msi`、`AppleMobileDeviceSupport64.msi`（`driver/`，从 Apple 官网的 iTunes 安装程序里原样取出，保留 Apple 数字签名，安装前程序会再核对一次签名）；`NOTICE.txt` |
+| Windows（`-Offline.zip`） | 开发者磁盘镜像（`ddi/`）；Apple 设备驱动 `AppleMobileDeviceSupport64.msi`（`driver/`，从 Apple 官网的 iTunes 安装程序里原样取出，保留 Apple 数字签名，安装前程序会再核对一次签名；新版 iTunes 已不再单独提供 Apple Application Support）；`NOTICE.txt` |
 | macOS（`-Offline.zip`） | 开发者磁盘镜像（在 `CampusRun.app/Contents/Resources/ddi`）。macOS 自带 usbmuxd，不需要驱动 |
 | Linux（`-Offline.AppImage`） | 开发者磁盘镜像；`usbmuxd` 及其依赖库（取自 Ubuntu 22.04 官方软件包，GPL / LGPL，许可证与源码地址见包内 `usbmuxd/NOTICE`） |
 

@@ -14,7 +14,8 @@ CampusRun 离线版 —— 附带文件说明与免责声明
    - 完整性：每个文件都与程序内置的 SHA-256 核对，不符会被拒绝使用。
 
 2. （仅 Windows 离线版）Apple 设备驱动（driver/）
-   - 内容：AppleApplicationSupport64.msi、AppleMobileDeviceSupport64.msi。
+   - 内容：AppleMobileDeviceSupport64.msi（Apple 设备驱动，即 Apple Mobile Device Service）。
+     新版 iTunes 安装程序里已经没有单独的 AppleApplicationSupport64.msi，因此只附带这一个。
    - 来源：从 Apple 官网下载的 iTunes 安装程序 iTunes64Setup.exe
      （https://www.apple.com/itunes/download/win64）中原样解出，带 Apple Inc. 的数字签名。
    - 版权：Apple Inc. 版权所有，使用受 Apple 软件许可协议约束。

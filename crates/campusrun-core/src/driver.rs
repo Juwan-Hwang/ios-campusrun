@@ -2,7 +2,7 @@
 //!
 //! - Windows：Apple Mobile Device Service（随 iTunes / Microsoft Store 的「Apple Devices」安装），
 //!   运行时在 127.0.0.1:27015 监听。离线版随包附带从 iTunes 官方安装包里原样取出的
-//!   `AppleApplicationSupport64.msi` 与 `AppleMobileDeviceSupport64.msi`，一键用 msiexec 安装（UAC 确认一次）；
+//!   `AppleMobileDeviceSupport64.msi`，一键用 msiexec 安装（UAC 确认一次）；
 //!   普通版从 www.apple.com 下载官方 iTunes 安装程序（重定向只允许 apple.com 的主机），
 //!   校验 Authenticode 签名（有效且签名者为 Apple Inc.）后再运行。失败时打开 Microsoft Store 与 Apple 中国官网。
 //! - Linux：系统的 usbmuxd 守护进程（deb 依赖它）。离线 AppImage 附带 usbmuxd，一键用 pkexec 安装到
@@ -52,8 +52,10 @@ pub const ITUNES_CN_URL: &str = "https://www.apple.com.cn/itunes/";
 pub const ITUNES_URL: &str = "https://www.apple.com/itunes/download/win64";
 /// Windows 服务名
 pub const AMDS_SERVICES: [&str; 2] = ["Apple Mobile Device Service", "AppleMobileDeviceService"];
-/// 离线版随包的安装包（相对资源目录），按安装顺序
-pub const WIN_MSIS: [&str; 2] = ["driver/AppleApplicationSupport64.msi", "driver/AppleMobileDeviceSupport64.msi"];
+/// 离线版随包的驱动安装包（相对资源目录）。较新的 iTunes 安装程序里只有它（Apple Application
+/// Support 已不再单独提供）；若随包里也有 `AppleApplicationSupport64.msi`（取自旧版 iTunes），先装它。
+pub const WIN_MSI: &str = "driver/AppleMobileDeviceSupport64.msi";
+pub const WIN_MSI_OPTIONAL: &str = "driver/AppleApplicationSupport64.msi";
 /// Linux 离线版附带的 usbmuxd（相对资源目录）
 pub const LINUX_BUNDLE: &str = "usbmuxd";
 pub const LINUX_PREFIX: &str = "/opt/campusrun/usbmuxd";
@@ -115,9 +117,12 @@ pub fn detect() -> State {
     }
 }
 
-/// 离线版随包的 Windows 安装包（全都在才算）。
+/// 离线版随包的 Windows 安装包，按安装顺序；没有 AppleMobileDeviceSupport64.msi 就是 None。
 pub fn bundled_msis() -> Option<Vec<PathBuf>> {
-    WIN_MSIS.iter().map(|m| sources::find_resource(m)).collect()
+    let amds = sources::find_resource(WIN_MSI)?;
+    let mut v: Vec<PathBuf> = sources::find_resource(WIN_MSI_OPTIONAL).into_iter().collect();
+    v.push(amds);
+    Some(v)
 }
 
 fn which(cmd: &str) -> Option<PathBuf> {

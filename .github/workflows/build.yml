@@ -108,6 +108,8 @@ jobs:
           cat selfcheck-offline.txt
           curl -fsSL --retry 3 -o $W/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x $W/appimagetool
+          # --appimage-extract 解出的目录是 0700，打包前改成所有人可读
+          chmod -R a+rX $W/squashfs-root
           ARCH=x86_64 $W/appimagetool --appimage-extract-and-run --no-appstream $W/squashfs-root "out/${{ matrix.name }}-Offline.AppImage"
           chmod +x "out/${{ matrix.name }}-Offline.AppImage"
           # 重新打好的 AppImage 解开后资源仍然齐全
@@ -166,8 +168,11 @@ jobs:
           curl.exe -fsSL --retry 3 -o iTunes64Setup.exe https://www.apple.com/itunes/download/win64
           Assert-Apple iTunes64Setup.exe
           & "C:\Program Files\7-Zip\7z.exe" x iTunes64Setup.exe -oitunes -y | Out-Null
-          Get-ChildItem itunes | Format-Table Name, Length
+          Get-ChildItem itunes | ForEach-Object { Write-Host "$($_.Name)  $($_.Length)" }
+          # 新版 iTunes 安装程序只含 AppleMobileDeviceSupport64.msi；旧版还有 AppleApplicationSupport64.msi，有就一起带上
+          if (-not (Test-Path itunes/AppleMobileDeviceSupport64.msi)) { throw "iTunes 安装程序里没有 AppleMobileDeviceSupport64.msi" }
           foreach ($m in 'AppleApplicationSupport64.msi', 'AppleMobileDeviceSupport64.msi') {
+            if (-not (Test-Path "itunes/$m")) { continue }
             Assert-Apple "itunes/$m"
             Copy-Item "itunes/$m" "$off/driver/$m"
           }
