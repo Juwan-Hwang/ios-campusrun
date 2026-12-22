@@ -81,3 +81,7 @@
 ## 致谢
 
 [idevice](https://github.com/jkcoxson/idevice) · [Tauri](https://tauri.app) · [DeveloperDiskImage](https://github.com/doronz88/DeveloperDiskImage) · [RealRunUSB](https://github.com/jhy354/RealRunUSB) · [usbmuxd](https://github.com/libimobiledevice/usbmuxd) · 地图数据 © OpenStreetMap contributors · 卫星图 © Esri、EOX Sentinel-2 cloudless。详见[技术说明](docs/TECHNICAL.md)与 [`community/SOURCES.md`](community/SOURCES.md)。
+
+## 许可
+
+[MIT](LICENSE)。离线版附带的第三方文件各自遵循其原始许可。
