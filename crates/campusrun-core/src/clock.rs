@@ -13,7 +13,8 @@ pub fn local_hms() -> String {
 
 #[cfg(windows)]
 pub fn local_hms() -> String {
-    let st = unsafe { windows_sys::Win32::System::SystemInformation::GetLocalTime() };
+    let mut st: windows_sys::Win32::Foundation::SYSTEMTIME = unsafe { std::mem::zeroed() };
+    unsafe { windows_sys::Win32::System::SystemInformation::GetLocalTime(&mut st) };
     format!("{:02}:{:02}:{:02}", st.wHour, st.wMinute, st.wSecond)
 }
 
