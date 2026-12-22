@@ -1,0 +1,32 @@
+CampusRun 离线版 —— 附带文件说明与免责声明
+==========================================
+
+离线版在普通版的基础上附带了以下第三方文件，目的是让无法顺畅访问 GitHub / Apple 服务器的用户
+（例如校园网、国内网络环境）也能一次装好、直接使用。CampusRun 本身的代码以仓库中的许可证发布，
+下列文件不属于 CampusRun，版权归各自的权利人所有。
+
+1. 开发者磁盘镜像（ddi/）
+   - 内容：Xcode_iOS_DDI_Personalized、Xcode_iOS_DDI_Cryptex 两组文件（BuildManifest.plist、
+     Image.dmg 及其 trustcache 等），版本 27C47。
+   - 来源：https://github.com/doronz88/DeveloperDiskImage （标签 ddi-27C47，即 pymobiledevice3
+     使用的同一份），原文件取自 Apple Xcode。
+   - 版权：Apple Inc. 版权所有。
+   - 完整性：每个文件都与程序内置的 SHA-256 核对，不符会被拒绝使用。
+
+2. （仅 Windows 离线版）Apple 设备驱动（driver/）
+   - 内容：AppleApplicationSupport64.msi、AppleMobileDeviceSupport64.msi。
+   - 来源：从 Apple 官网下载的 iTunes 安装程序 iTunes64Setup.exe
+     （https://www.apple.com/itunes/download/win64）中原样解出，带 Apple Inc. 的数字签名。
+   - 版权：Apple Inc. 版权所有，使用受 Apple 软件许可协议约束。
+
+3. （仅 Linux 离线版）usbmuxd（usbmuxd/）
+   - 详见 usbmuxd/NOTICE：GPL 许可，附带许可证与源代码地址。
+
+免责声明
+--------
+- 上述 Apple 文件的版权归 Apple Inc. 所有。CampusRun 附带它们仅为方便用户，未作任何修改，
+  不收取任何费用，也不代表 Apple 认可或支持本项目。
+- 如果权利人认为附带这些文件不妥，请在 https://github.com/Juwan-Hwang/ios-campusrun/issues
+  提出，我们会立即从发布中删除。
+- 不需要离线版的用户请使用普通版：普通版不包含任何 Apple 文件，开发者镜像在首次使用时从网络下载
+  （带哈希校验），Windows 驱动从 Apple 官网或 Microsoft Store 安装。

@@ -95,6 +95,8 @@ pub trait Sink: Send + Sync {
     fn phase(&self, _name: &'static str) {}
     /// point 为经纬度，xy 为相对场地中心的局部坐标（米，x 东 y 北）
     fn progress(&self, _dist: f64, _elapsed: f64, _pace: f64, _point: LatLon, _xy: (f64, f64)) {}
+    /// 下载进度（开发者镜像、驱动安装包）；`done` 时界面收起进度条
+    fn download(&self, _p: &crate::sources::DownloadProgress) {}
 }
 
 pub trait Session: Send {

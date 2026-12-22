@@ -49,7 +49,18 @@ async fn request(url: String, body: Option<Vec<u8>>, timeout: Duration) -> Resul
     if resp.status != 200 {
         return Err(format!("HTTP Error {}", resp.status));
     }
-    serde_json::from_slice(&resp.body).map_err(|e| e.to_string())
+    serde_json::from_slice(&resp.body).map_err(|e| {
+        // 公共服务出错时常返回 200 + HTML 错误页：取出其中的 "Error: ..." 说明
+        let text = String::from_utf8_lossy(&resp.body);
+        match text.find("Error:") {
+            Some(i) => {
+                let msg: String = text[i..].chars().take_while(|&c| c != '<' && c != '\n').take(80).collect();
+                format!("服务器出错（{}）", msg.trim())
+            }
+            None if text.trim_start().starts_with('<') => "服务器返回了错误页面".to_string(),
+            None => e.to_string(),
+        }
+    })
 }
 
 fn f(v: &Value) -> Option<f64> {
@@ -60,9 +71,7 @@ fn f(v: &Value) -> Option<f64> {
     }
 }
 
-/// 按学校名搜索地点。
-pub async fn search_places(query: &str, limit: usize) -> Result<Vec<Place>, String> {
-    let mut errors = Vec::new();
+async fn nominatim(query: &str, limit: usize) -> Result<Vec<Place>, String> {
     let q = py::urlencode(&[
         ("q", query.to_string()),
         ("format", "jsonv2".into()),
@@ -70,43 +79,58 @@ pub async fn search_places(query: &str, limit: usize) -> Result<Vec<Place>, Stri
         ("addressdetails", "1".into()),
         ("accept-language", "zh-CN".into()),
     ]);
-    match request(format!("{NOMINATIM}?{q}"), None, Duration::from_secs(12)).await {
-        Ok(Value::Array(res)) => {
-            return Ok(res
-                .iter()
-                .filter_map(|r| {
-                    let display = r.get("display_name").and_then(|v| v.as_str()).unwrap_or("");
-                    let name = r
-                        .get("name")
-                        .and_then(|v| v.as_str())
-                        .filter(|s| !s.is_empty())
-                        .unwrap_or_else(|| display.split(',').next().unwrap_or(""));
-                    Some(Place { name: name.to_string(), detail: display.to_string(), lat: f(r.get("lat")?)?, lon: f(r.get("lon")?)? })
-                })
-                .collect())
-        }
-        Ok(_) => errors.push("bad response".to_string()),
-        Err(e) => errors.push(e),
+    match request(format!("{NOMINATIM}?{q}"), None, Duration::from_secs(12)).await? {
+        Value::Array(res) => Ok(res
+            .iter()
+            .filter_map(|r| {
+                let display = r.get("display_name").and_then(|v| v.as_str()).unwrap_or("");
+                let name = r
+                    .get("name")
+                    .and_then(|v| v.as_str())
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or_else(|| display.split(',').next().unwrap_or(""));
+                Some(Place { name: name.to_string(), detail: display.to_string(), lat: f(r.get("lat")?)?, lon: f(r.get("lon")?)? })
+            })
+            .collect()),
+        _ => Err("bad response".to_string()),
     }
+}
+
+async fn photon(query: &str, limit: usize) -> Result<Vec<Place>, String> {
     let q = py::urlencode(&[("q", query.to_string()), ("limit", limit.to_string())]);
-    match request(format!("{PHOTON}?{q}"), None, Duration::from_secs(12)).await {
-        Ok(res) => {
-            let mut out = Vec::new();
-            for ft in res.get("features").and_then(|v| v.as_array()).into_iter().flatten() {
-                let p = ft.get("properties").cloned().unwrap_or(Value::Null);
-                let Some(c) = ft.pointer("/geometry/coordinates").and_then(|v| v.as_array()) else { continue };
-                let (Some(lon), Some(lat)) = (c.first().and_then(f), c.get(1).and_then(f)) else { continue };
-                let detail = ["city", "state", "country"]
-                    .iter()
-                    .filter_map(|k| p.get(*k).and_then(|v| v.as_str()).filter(|s| !s.is_empty()))
-                    .collect::<Vec<_>>()
-                    .join(" ");
-                let name = p.get("name").and_then(|v| v.as_str()).unwrap_or(query).to_string();
-                out.push(Place { name, detail, lat, lon });
+    let res = request(format!("{PHOTON}?{q}"), None, Duration::from_secs(12)).await?;
+    let feats = res.get("features").and_then(|v| v.as_array()).ok_or("bad response")?;
+    let mut out = Vec::new();
+    for ft in feats {
+        let p = ft.get("properties").cloned().unwrap_or(Value::Null);
+        let Some(c) = ft.pointer("/geometry/coordinates").and_then(|v| v.as_array()) else { continue };
+        let (Some(lon), Some(lat)) = (c.first().and_then(f), c.get(1).and_then(f)) else { continue };
+        let detail = ["city", "state", "country"]
+            .iter()
+            .filter_map(|k| p.get(*k).and_then(|v| v.as_str()).filter(|s| !s.is_empty()))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let name = p.get("name").and_then(|v| v.as_str()).unwrap_or(query).to_string();
+        out.push(Place { name, detail, lat, lon });
+    }
+    Ok(out)
+}
+
+/// 地点搜索服务（默认顺序）；上次成功的那个排到最前（记在 sources.json 的 "geocode"）。
+pub const GEOCODERS: [&str; 2] = ["nominatim", "photon"];
+
+/// 按学校名搜索地点：Nominatim 与 Photon 依次尝试，记住能用的那个。
+pub async fn search_places(query: &str, limit: usize) -> Result<Vec<Place>, String> {
+    let mut errors = Vec::new();
+    for id in crate::sources::ordered("geocode", &GEOCODERS, |s| *s) {
+        let r = if id == "photon" { photon(query, limit).await } else { nominatim(query, limit).await };
+        match r {
+            Ok(v) => {
+                crate::sources::remember("geocode", id);
+                return Ok(v);
             }
-            return Ok(out);
+            Err(e) => errors.push(e),
         }
-        Err(e) => errors.push(e),
     }
     errors.truncate(2);
     Err(format!("地图搜索服务暂时连不上：{}", errors.join("；")))

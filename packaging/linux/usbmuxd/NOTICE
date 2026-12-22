@@ -1,0 +1,24 @@
+usbmuxd（CampusRun Linux 离线版附带）
+=====================================
+
+本目录中的 usbmuxd 及其依赖库原样取自 Ubuntu 22.04（jammy）官方软件源的二进制包：
+  usbmuxd、libimobiledevice6、libplist3、libusbmuxd6、libusb-1.0-0、libssl3
+每个包的版权与许可证见 licenses/<包名>/copyright。
+
+- usbmuxd：GNU GPL v2 或 v3（https://github.com/libimobiledevice/usbmuxd）
+- libimobiledevice、libplist、libusbmuxd：GNU LGPL v2.1
+- libusb：GNU LGPL v2.1
+- OpenSSL 3（libssl3）：Apache License 2.0
+
+源代码（GPL / LGPL 要求的对应源码）：
+  https://launchpad.net/ubuntu/+source/usbmuxd
+  https://launchpad.net/ubuntu/+source/libimobiledevice
+  https://launchpad.net/ubuntu/+source/libplist
+  https://launchpad.net/ubuntu/+source/libusbmuxd
+  https://launchpad.net/ubuntu/+source/libusb-1.0
+  https://launchpad.net/ubuntu/+source/openssl
+上游：https://github.com/libimobiledevice
+
+udev 规则 39-campusrun-usbmuxd.rules 改编自 usbmuxd 上游的 udev/39-usbmuxd.rules.in（GPL）。
+安装位置：/opt/campusrun/usbmuxd；卸载：sudo sh /opt/campusrun/usbmuxd/uninstall.sh
+CampusRun 只是调用它（通过 /var/run/usbmuxd 套接字通信），没有修改或链接它。

@@ -298,10 +298,36 @@ pub fn export_gpx(path: &Path, cfg: &Config) -> Result<f64, String> {
     Ok(track.length)
 }
 
-struct Print;
+struct Print {
+    /// 进度行还没换行
+    dl_open: std::sync::atomic::AtomicBool,
+}
 impl Sink for Print {
     fn log(&self, text: &str, _level: Level) {
+        if self.dl_open.swap(false, std::sync::atomic::Ordering::Relaxed) {
+            eprintln!();
+        }
         println!("{text}");
+    }
+    fn download(&self, p: &crate::sources::DownloadProgress) {
+        use crate::sources::human_bytes;
+        use std::io::Write;
+        if p.done {
+            if self.dl_open.swap(false, std::sync::atomic::Ordering::Relaxed) {
+                eprintln!();
+            }
+            return;
+        }
+        self.dl_open.store(true, std::sync::atomic::Ordering::Relaxed);
+        eprint!(
+            "\r下载 {:>5.1}%  {} / {}  {}/s  来源：{}    ",
+            p.percent(),
+            human_bytes(p.bytes as f64),
+            human_bytes(p.total as f64),
+            human_bytes(p.speed),
+            p.source
+        );
+        let _ = std::io::stderr().flush();
     }
 }
 
@@ -359,7 +385,8 @@ pub async fn main_cli<D: Device>(dev: &D, a: &Args) -> i32 {
         return 0;
     }
     let ctl = Control::new(&cfg);
-    let run = sim::simulate(dev, &cfg, RunOpts { wait_go: false, sink: &Print, ctl: &ctl });
+    let printer = Print { dl_open: Default::default() };
+    let run = sim::simulate(dev, &cfg, RunOpts { wait_go: false, sink: &printer, ctl: &ctl });
     tokio::pin!(run);
     let res = tokio::select! {
         r = &mut run => Some(r),

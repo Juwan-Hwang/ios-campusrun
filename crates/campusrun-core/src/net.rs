@@ -3,11 +3,19 @@
 //! 代理来源与 Python 的 urllib 一致：环境变量 `HTTPS_PROXY` / `ALL_PROXY`（及小写，遵守 `NO_PROXY`），
 //! 否则 Windows 读「Internet 选项」里的系统代理，macOS 读 `scutil --proxy`。只支持 HTTP 代理（CONNECT）；
 //! 代理连不上时直接连接。每次请求都是 `Connection: close`，读到连接关闭为止。
+//!
+//! 所有连接都有超时：TCP 连接 [`CONNECT_TIMEOUT`]、TLS 握手 [`TLS_TIMEOUT`]，不会无声地卡住；
+//! 大文件用 [`download`] 流式读取（每次读有空闲超时），便于显示进度和切换镜像。
 
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpStream;
+
+/// TCP 连接超时（国内直连被墙的地址常常是连不上而不是立即拒绝，要尽快换下一个源）。
+pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(4);
+/// TLS 握手超时（SNI 被干扰时会卡在握手）。
+pub const TLS_TIMEOUT: Duration = Duration::from_secs(6);
 
 trait Rw: AsyncRead + AsyncWrite + Unpin + Send {}
 impl<T: AsyncRead + AsyncWrite + Unpin + Send> Rw for T {}
@@ -181,7 +189,7 @@ async fn tls(tcp: TcpStream, host: &str) -> std::io::Result<Box<dyn Rw>> {
 }
 
 async fn via_proxy(u: &Url, proxy: &(String, u16)) -> std::io::Result<Box<dyn Rw>> {
-    let mut tcp = TcpStream::connect((proxy.0.as_str(), proxy.1)).await?;
+    let mut tcp = tcp_connect(&proxy.0, proxy.1).await?;
     if !u.https {
         return Ok(Box::new(tcp));
     }
@@ -201,18 +209,30 @@ async fn via_proxy(u: &Url, proxy: &(String, u16)) -> std::io::Result<Box<dyn Rw
     if !ok {
         return Err(std::io::Error::other(format!("proxy: {}", line.lines().next().unwrap_or(""))));
     }
-    tls(tcp, &u.host).await
+    tls_timeout(tcp, &u.host).await
+}
+
+fn timeout_err(what: &str) -> std::io::Error {
+    std::io::Error::new(std::io::ErrorKind::TimedOut, format!("{what}超时"))
+}
+
+async fn tcp_connect(host: &str, port: u16) -> std::io::Result<TcpStream> {
+    tokio::time::timeout(CONNECT_TIMEOUT, TcpStream::connect((host, port))).await.map_err(|_| timeout_err("连接"))?
+}
+
+async fn tls_timeout(tcp: TcpStream, host: &str) -> std::io::Result<Box<dyn Rw>> {
+    tokio::time::timeout(TLS_TIMEOUT, tls(tcp, host)).await.map_err(|_| timeout_err("TLS 握手"))?
 }
 
 async fn connect(u: &Url) -> std::io::Result<(Box<dyn Rw>, bool)> {
     if let Some(p) = proxy_for(u) {
-        if let Ok(s) = tokio::time::timeout(Duration::from_secs(10), via_proxy(u, &p)).await.unwrap_or_else(|_| Err(std::io::Error::other("timeout"))) {
+        if let Ok(s) = tokio::time::timeout(Duration::from_secs(10), via_proxy(u, &p)).await.unwrap_or_else(|_| Err(timeout_err("代理"))) {
             return Ok((s, true));
         }
     }
-    let tcp = TcpStream::connect((u.host.as_str(), u.port)).await?;
+    let tcp = tcp_connect(&u.host, u.port).await?;
     let _ = tcp.set_nodelay(true);
-    Ok((if u.https { tls(tcp, &u.host).await? } else { Box::new(tcp) }, false))
+    Ok((if u.https { tls_timeout(tcp, &u.host).await? } else { Box::new(tcp) }, false))
 }
 
 fn dechunk(mut b: &[u8]) -> Option<Vec<u8>> {
@@ -281,12 +301,7 @@ pub async fn request(method: &str, url: &str, headers: &[(&str, &str)], body: &[
         let r = once(method, &url, headers, body).await?;
         if matches!(r.status, 301 | 302 | 303 | 307 | 308) {
             if let Some(loc) = r.header("location") {
-                url = if loc.starts_with("http://") || loc.starts_with("https://") {
-                    loc.to_string()
-                } else {
-                    let u = parse_url(&url)?;
-                    format!("{}://{}:{}{}", if u.https { "https" } else { "http" }, u.host, u.port, if loc.starts_with('/') { loc.to_string() } else { format!("/{loc}") })
-                };
+                url = resolve_location(&url, loc)?;
                 if !matches!(r.status, 307 | 308) {
                     method = "GET";
                     body = &[];
@@ -295,6 +310,144 @@ pub async fn request(method: &str, url: &str, headers: &[(&str, &str)], body: &[
             }
         }
         return Ok(r);
+    }
+    Err("重定向次数过多".into())
+}
+
+// ------------------------------------------------------------------
+// 流式下载
+// ------------------------------------------------------------------
+/// 下载结果：最终地址（跟随重定向后）与服务器声明的长度。
+#[derive(Debug, Clone)]
+pub struct Downloaded {
+    pub final_url: String,
+    pub total: Option<u64>,
+    pub bytes: u64,
+}
+
+fn host_of(url: &str) -> String {
+    parse_url(url).map(|u| u.host.to_ascii_lowercase()).unwrap_or_default()
+}
+
+fn resolve_location(base: &str, loc: &str) -> Result<String, String> {
+    if loc.starts_with("http://") || loc.starts_with("https://") {
+        return Ok(loc.to_string());
+    }
+    let u = parse_url(base)?;
+    Ok(format!("{}://{}:{}{}", if u.https { "https" } else { "http" }, u.host, u.port, if loc.starts_with('/') { loc.to_string() } else { format!("/{loc}") }))
+}
+
+/// 流式 GET：数据边到边交给 `on_data`（返回 Err 即中止），每次读取最多等 `idle`。
+/// 用 HTTP/1.0 请求，服务器不会用分块编码，长度以 Content-Length 或连接关闭为准。
+/// `allow_host` 检查每一跳重定向的目标主机（例如只允许 apple.com）。
+pub async fn download(
+    url: &str,
+    headers: &[(&str, &str)],
+    idle: Duration,
+    allow_host: &(dyn Fn(&str) -> bool + Sync),
+    on_start: &mut (dyn FnMut(Option<u64>) + Send),
+    on_data: &mut (dyn FnMut(&[u8]) -> Result<(), String> + Send),
+) -> Result<Downloaded, String> {
+    let mut url = url.to_string();
+    for _ in 0..=5 {
+        if !allow_host(&host_of(&url)) {
+            return Err(format!("不允许的下载地址：{}", host_of(&url)));
+        }
+        let u = parse_url(&url)?;
+        let (mut s, proxied) = connect(&u).await.map_err(|e| e.to_string())?;
+        let target = if proxied && !u.https { url.clone() } else { u.path.clone() };
+        let host = if u.port == 443 || u.port == 80 { u.host.clone() } else { format!("{}:{}", u.host, u.port) };
+        let mut req = format!("GET {target} HTTP/1.0\r\nHost: {host}\r\nConnection: close\r\nAccept-Encoding: identity\r\n");
+        for (k, v) in headers {
+            req.push_str(&format!("{k}: {v}\r\n"));
+        }
+        req.push_str("\r\n");
+        let io = async {
+            s.write_all(req.as_bytes()).await?;
+            s.flush().await
+        };
+        tokio::time::timeout(idle, io).await.map_err(|_| "发送请求超时".to_string())?.map_err(|e| e.to_string())?;
+        // 读响应头
+        let mut buf = vec![0u8; 64 * 1024];
+        let mut head = Vec::new();
+        let end = loop {
+            if let Some(i) = head.windows(4).position(|w| w == b"\r\n\r\n") {
+                break i;
+            }
+            if head.len() > 64 * 1024 {
+                return Err("响应头过长".into());
+            }
+            let n = tokio::time::timeout(idle, s.read(&mut buf)).await.map_err(|_| "等待响应超时".to_string())?.map_err(|e| e.to_string())?;
+            if n == 0 {
+                return Err("连接被关闭".into());
+            }
+            head.extend_from_slice(&buf[..n]);
+        };
+        let text = String::from_utf8_lossy(&head[..end]).into_owned();
+        let mut lines = text.split("\r\n");
+        let status: u16 = lines.next().and_then(|l| l.split_whitespace().nth(1)).and_then(|c| c.parse().ok()).ok_or("响应无效")?;
+        let hdrs: Vec<(String, String)> = lines.filter_map(|l| l.split_once(':')).map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_string())).collect();
+        let get = |k: &str| hdrs.iter().find(|(a, _)| a == k).map(|(_, v)| v.as_str());
+        if matches!(status, 301 | 302 | 303 | 307 | 308) {
+            let loc = get("location").ok_or("重定向缺少地址")?;
+            url = resolve_location(&url, loc)?;
+            continue;
+        }
+        if status != 200 {
+            return Err(format!("HTTP Error {status}"));
+        }
+        let chunked = get("transfer-encoding").is_some_and(|t| t.to_ascii_lowercase().contains("chunked"));
+        let total = if chunked { None } else { get("content-length").and_then(|n| n.parse::<u64>().ok()) };
+        on_start(total);
+        let mut rest = head[end + 4..].to_vec();
+        let mut got: u64 = 0;
+        let mut pending = Vec::new(); // 万一服务器仍用分块编码：先收齐再解码
+        let mut feed = |data: &[u8], got: &mut u64, pending: &mut Vec<u8>| -> Result<bool, String> {
+            if chunked {
+                pending.extend_from_slice(data);
+                return Ok(false);
+            }
+            let take = match total {
+                Some(t) => (t - *got).min(data.len() as u64) as usize,
+                None => data.len(),
+            };
+            if take > 0 {
+                on_data(&data[..take])?;
+                *got += take as u64;
+            }
+            Ok(total.is_some_and(|t| *got >= t))
+        };
+        let mut done = feed(&rest, &mut got, &mut pending)?;
+        rest.clear();
+        while !done {
+            let n = match tokio::time::timeout(idle, s.read(&mut buf)).await {
+                Err(_) => return Err(format!("{} 秒没有收到数据", idle.as_secs())),
+                Ok(Ok(n)) => n,
+                // 服务器关连接时 TLS 可能缺 close_notify：长度对上就算成功
+                Ok(Err(e)) => {
+                    if total.is_some_and(|t| got >= t) || (total.is_none() && !chunked && got > 0) {
+                        0
+                    } else {
+                        return Err(e.to_string());
+                    }
+                }
+            };
+            if n == 0 {
+                break;
+            }
+            done = feed(&buf[..n], &mut got, &mut pending)?;
+        }
+        if chunked {
+            let body = dechunk(&pending).ok_or("分块数据无效")?;
+            on_data(&body)?;
+            got = body.len() as u64;
+        }
+        if let Some(t) = total {
+            if got < t {
+                return Err(format!("下载不完整（{got}/{t} 字节）"));
+            }
+        }
+        return Ok(Downloaded { final_url: url, total, bytes: got });
     }
     Err("重定向次数过多".into())
 }

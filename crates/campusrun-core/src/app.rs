@@ -31,6 +31,9 @@ struct Inner {
     log_seq: u64,
     sent_seq: u64,
     progress: Option<Value>,
+    /// 正在下载（开发者镜像 / 驱动）：{file, source, bytes, total, speed, pct}
+    download: Option<Value>,
+    last_download_at: Option<Instant>,
     state: &'static str,
     device: &'static str,
     error: Option<String>,
@@ -68,6 +71,8 @@ impl App {
                 log_seq: 0,
                 sent_seq: 0,
                 progress: None,
+                download: None,
+                last_download_at: None,
                 state: "idle",
                 device: "unknown",
                 error: None,
@@ -150,7 +155,7 @@ impl App {
         if since.is_none() {
             g.sent_seq = g.log_seq;
         }
-        json!({"state": g.state, "device": g.device, "error": g.error, "progress": g.progress, "logs": logs})
+        json!({"state": g.state, "device": g.device, "error": g.error, "progress": g.progress, "download": g.download, "logs": logs})
     }
 
     fn busy(g: &Inner) -> bool {
@@ -178,23 +183,40 @@ impl App {
 
     pub fn env_check(&self) -> Value {
         let mut items = Vec::new();
-        if cfg!(windows) {
-            // Apple 设备服务（iTunes / Apple Devices 自带的 usbmuxd）在本机 27015 端口监听
-            let found = self.fake || std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], 27015).into(), Duration::from_millis(300)).is_ok();
-            items.push(json!({"key": "driver", "ok": found, "title": "Apple 设备驱动",
-                              "hint": "在 Microsoft Store 安装「Apple Devices」或安装 iTunes"}));
-        } else if cfg!(target_os = "linux") {
-            // Linux 用系统的 usbmuxd 守护进程（/var/run/usbmuxd，或 USBMUXD_SOCKET_ADDRESS 指定）
-            let found = self.fake
-                || std::env::var_os("USBMUXD_SOCKET_ADDRESS").is_some()
-                || std::path::Path::new("/var/run/usbmuxd").exists()
-                || std::path::Path::new("/run/usbmuxd").exists();
-            items.push(json!({"key": "driver", "ok": found, "title": "usbmuxd 服务",
-                              "hint": "安装 usbmuxd（如 sudo apt install usbmuxd），插上 iPhone 后会自动启动"}));
+        // Windows：Apple 设备服务（iTunes / Apple Devices 自带的 usbmuxd，监听 27015）；
+        // Linux：系统的 usbmuxd 守护进程。不同状态给不同提示，能一键处理的带按钮
+        if let Some((ok, title, hint, action, label)) = crate::driver::env_item(self.fake) {
+            items.push(json!({"key": "driver", "ok": ok, "title": title, "hint": hint,
+                              "action": action, "action_label": label}));
         }
         items.push(json!({"key": "phone", "ok": null, "title": "iPhone 已解锁并信任此电脑",
                           "hint": "设置 → 隐私与安全性 → 开发者模式 需开启"}));
         Value::Array(items)
+    }
+
+    /// 一键安装 / 启动驱动（见 [`crate::driver`]），进度与日志照常推送。
+    /// 返回 {ok, message | error, open: [需要打开的网页], env}
+    pub async fn install_driver(self: &Arc<Self>) -> Value {
+        use crate::sources::FetchEvent;
+        let me = self.clone();
+        let report = move |e: FetchEvent| match e {
+            FetchEvent::Log(t) => me.log(&t, Level::Info),
+            FetchEvent::Progress(p) => me.set_download(&p),
+        };
+        let r = crate::driver::install(&report).await;
+        self.set_download(&crate::sources::DownloadProgress {
+            file: String::new(), source: String::new(), bytes: 0, total: 0, speed: 0.0, done: true,
+        });
+        match r {
+            Ok(msg) => {
+                self.log(&msg, Level::Info);
+                json!({"ok": true, "message": msg, "open": [], "env": self.env_check()})
+            }
+            Err(e) => {
+                self.log(&e.msg, Level::Error);
+                json!({"ok": false, "error": e.msg, "open": e.open, "env": self.env_check()})
+            }
+        }
     }
 
     pub fn bootstrap(&self) -> Value {
@@ -519,6 +541,7 @@ impl App {
                 }
                 g.state = "idle";
                 g.run = None;
+                g.download = None;
             }
             let _ = done_tx.send(true);
             me.emit_now();
@@ -650,6 +673,27 @@ fn set_key(cfg: &mut Config, key: &str, v: Value) {
 
 struct AppSink(Arc<App>);
 
+impl App {
+    /// 下载进度：最多每 200 ms 推送一次，结束时收起。
+    pub fn set_download(&self, p: &crate::sources::DownloadProgress) {
+        let mut g = self.lock();
+        let now = Instant::now();
+        if p.done {
+            g.download = None;
+            g.last_download_at = None;
+        } else {
+            g.download = Some(json!({"file": p.file, "source": p.source, "bytes": p.bytes, "total": p.total,
+                                     "speed": p.speed, "pct": p.percent()}));
+            if g.last_download_at.is_some_and(|t| now - t < Duration::from_millis(200)) {
+                return;
+            }
+            g.last_download_at = Some(now);
+        }
+        drop(g);
+        self.changed();
+    }
+}
+
 impl Sink for AppSink {
     fn log(&self, text: &str, level: Level) {
         self.0.log(text, level);
@@ -663,6 +707,9 @@ impl Sink for AppSink {
             g.device = "ok";
         }
         self.0.emit_now();
+    }
+    fn download(&self, p: &crate::sources::DownloadProgress) {
+        self.0.set_download(p);
     }
     fn progress(&self, dist: f64, elapsed: f64, pace: f64, _point: LatLon, xy: (f64, f64)) {
         let mut g = self.0.lock();

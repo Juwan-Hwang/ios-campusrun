@@ -274,6 +274,7 @@ dependencies = [
  "idevice",
  "libc",
  "plist",
+ "ring",
  "rustls",
  "serde",
  "serde_json",

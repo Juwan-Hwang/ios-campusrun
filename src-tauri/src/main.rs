@@ -96,6 +96,19 @@ async fn poll(s: S<'_>, since: Option<u64>) -> Result<Value, ()> {
     Ok(s.app.poll(since.unwrap_or(0)))
 }
 #[tauri::command]
+async fn env_check(s: S<'_>) -> Result<Value, ()> {
+    Ok(s.app.env_check())
+}
+#[tauri::command]
+async fn install_driver(s: S<'_>) -> Result<Value, ()> {
+    let r = s.app.install_driver().await;
+    // 一键安装失败：打开手动安装的页面（Microsoft Store、Apple 官网）
+    for u in r["open"].as_array().into_iter().flatten().filter_map(|u| u.as_str()) {
+        open_url(u);
+    }
+    Ok(r)
+}
+#[tauri::command]
 async fn open_repo() -> Result<(), ()> {
     open_url(campusrun_core::REPO_URL);
     Ok(())
@@ -256,7 +269,7 @@ fn run_gui() {
         .invoke_handler(tauri::generate_handler![
             bootstrap, library, track, select_track, save_track, delete_track, share_code, export_file,
             contribute, import_text, import_file, search_places, find_tracks, save, update, prepare, start,
-            go, stop, test, poll, open_repo, win_minimize, win_toggle_max, win_close, win_drag
+            go, stop, test, poll, env_check, install_driver, open_repo, win_minimize, win_toggle_max, win_close, win_drag
         ])
         .setup(move |a| {
             let handle = a.handle().clone();
@@ -341,7 +354,29 @@ fn selfcheck(out: Option<&str>) -> i32 {
     if let Err(e) = cfg.build_track() {
         errors.push(format!("track: {e}"));
     }
-    let text = if errors.is_empty() { "OK".to_string() } else { errors.join("\n") };
+    // 离线版：随包的开发者镜像（及驱动）能被找到且校验通过
+    let mut notes = Vec::new();
+    if std::env::var_os("CAMPUSRUN_EXPECT_OFFLINE").is_some() {
+        match campusrun_core::sources::check_bundled_ddi() {
+            Ok(d) => notes.push(format!("offline ddi: {}", d.display())),
+            Err(e) => errors.push(format!("offline ddi: {e}")),
+        }
+        #[cfg(windows)]
+        match campusrun_core::driver::bundled_msis() {
+            Some(m) => notes.push(format!("offline driver: {} msi", m.len())),
+            None => errors.push("offline driver: msi missing".into()),
+        }
+        #[cfg(target_os = "linux")]
+        match campusrun_core::driver::linux_bundle() {
+            Some(d) => notes.push(format!("offline usbmuxd: {}", d.display())),
+            None => errors.push("offline usbmuxd: missing".into()),
+        }
+    }
+    let text = if errors.is_empty() {
+        std::iter::once("OK".to_string()).chain(notes).collect::<Vec<_>>().join("\n")
+    } else {
+        errors.join("\n")
+    };
     if let Some(p) = out.filter(|p| !p.is_empty()) {
         let _ = std::fs::write(p, &text);
     }

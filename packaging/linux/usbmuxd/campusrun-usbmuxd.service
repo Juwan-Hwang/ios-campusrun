@@ -1,0 +1,13 @@
+# CampusRun 离线版附带的 usbmuxd（Apple 设备 USB 多路复用服务，GPL，见 /opt/campusrun/usbmuxd/NOTICE）
+[Unit]
+Description=usbmuxd (Apple mobile device muxer) installed by CampusRun
+Documentation=https://github.com/libimobiledevice/usbmuxd
+
+[Service]
+Environment=LD_LIBRARY_PATH=/opt/campusrun/usbmuxd/lib
+ExecStart=/opt/campusrun/usbmuxd/usbmuxd -f
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

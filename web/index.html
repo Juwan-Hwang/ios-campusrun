@@ -115,6 +115,11 @@ body.framed::after{content:"";position:fixed;inset:0;border:1px solid var(--line
 .pbar{flex:1;height:4px;border-radius:4px;background:var(--s3);overflow:hidden}
 .pbar i{display:block;height:100%;width:0;background:var(--accent-line);border-radius:4px;transition:width .35s linear}
 .progress span{color:var(--tx2);font-size:12px;min-width:44px;text-align:right}
+.dl{display:none;padding:0 24px 16px}
+.dl.on{display:block}
+.dl .dl-t{display:flex;justify-content:space-between;gap:12px;color:var(--tx2);font-size:12px;margin-bottom:6px}
+.dl .dl-t b{color:var(--tx);font-weight:600}
+.dl .pbar i{transition:width .2s linear}
 
 /* ---------- 右侧面板 ---------- */
 .panel{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0;overflow:hidden}
@@ -248,6 +253,7 @@ body.busy .live-note{display:flex}
 .check.bad .ic{background:rgba(245,184,74,.15);color:var(--warn)}
 .check .t{font-weight:600}
 .check .h{color:var(--tx3);font-size:12px;margin-top:2px}
+.check .act{margin-top:8px;height:30px;padding:0 14px;font-size:12px}
 
 @media (max-height:780px){
   .app{grid-template-rows:50px 1fr auto;padding:0 16px 12px}
@@ -456,6 +462,7 @@ body.busy .live-note{display:flex}
         <div class="metric"><div class="k">剩余</div><div class="v num" id="mLeft">—</div></div>
       </div>
       <div class="progress"><div class="pbar"><i id="pbar"></i></div><span class="num" id="pctText">0%</span></div>
+      <div class="dl" id="dl"><div class="dl-t"><span><b id="dlTitle">正在下载开发者镜像</b> · <span id="dlSrc"></span></span><span class="num" id="dlNum"></span></div><div class="pbar"><i id="dlBar"></i></div></div>
     </section>
 
     <aside class="card panel">
@@ -594,7 +601,7 @@ body.busy .live-note{display:flex}
         <button class="btn primary" id="edPlaceBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3v10M3 8h10"/></svg>在这里放置跑道</button>
       </div>
       <div class="ed-tip" id="edTip"></div>
-      <div class="ed-attr">Imagery © Esri, Maxar, Earthstar Geographics</div>
+      <div class="ed-attr" id="edAttr">Imagery © Esri, Maxar, Earthstar Geographics</div>
     </div>
     <aside class="ed-side">
       <div class="m-head">
@@ -656,6 +663,7 @@ function tauriApi(){
     start: (cfg)=>inv('start', {cfg: cfg||null}), go: ()=>inv('go'), stop: ()=>inv('stop'), test: (cfg)=>inv('test', {cfg: cfg||null}),
     open_repo: ()=>inv('open_repo'), win_minimize: ()=>inv('win_minimize'), win_toggle_max: ()=>inv('win_toggle_max'),
     win_close: ()=>inv('win_close'), win_drag: ()=>inv('win_drag'),
+    install_driver: ()=>inv('install_driver'), env_check: ()=>inv('env_check'),
     onUpdate: (fn)=>window.__TAURI__.event.listen('update', e=>fn(e.payload)),
   };
 }
@@ -829,6 +837,15 @@ function applyDevice(d){
   const map = {ok:['iPhone 已连接','ok'], plugged:['iPhone 已插入','ok'], nodriver:['缺少 Apple 设备服务','error'], error:['连接异常','error'], unknown:['未插入 iPhone','unknown']};
   const [t,s] = map[d] || map.unknown; $('devText').textContent = t; $('devChip').dataset.s = s;
 }
+const fmtB = n => n>=1048576 ? (n/1048576).toFixed(1)+' MB' : n>=1024 ? Math.round(n/1024)+' KB' : Math.round(n)+' B';
+function applyDownload(d){
+  const box = $('dl'); if (!d){ box.classList.remove('on'); return; }
+  box.classList.add('on');
+  $('dlTitle').textContent = /\.(exe|msi)$/i.test(d.file||'') ? '正在下载 Apple 驱动' : '正在下载开发者镜像';
+  $('dlSrc').textContent = '来源：' + (d.source||'');
+  $('dlNum').textContent = `${Math.floor(d.pct||0)}%  ${fmtB(d.bytes||0)} / ${fmtB(d.total||0)}` + (d.speed>0 ? `  ${fmtB(d.speed)}/s` : '');
+  $('dlBar').style.width = (d.pct||0).toFixed(1)+'%';
+}
 function applyProgress(p){
   const c = S.cfg, L = S.track?.length || 1, target = c.distance_m || 1;
   if (!p) return;
@@ -863,6 +880,7 @@ function applyUpdate(r){
   addLogs(r.logs); applyDevice(r.device);
   if (r.state !== S.state) applyState(r.state);
   if (r.progress) applyProgress(r.progress);
+  if ('download' in r) applyDownload(r.download);
   if (r.state==='holding' && prevState!=='holding') toast('已到终点，位置会一直停在这里，点「停止」才恢复');
   if (r.state==='ready' && prevState!=='ready') toast('已定位到起点，准备好后点「出发」');
   if (prevState!=='idle' && r.state==='idle' && !r.error) toast('已恢复手机真实定位');
@@ -878,9 +896,23 @@ async function tick(){
 
 /* ---------- 交互 ---------- */
 let toastT; function toast(msg, err){ const t=$('toast'); t.textContent = msg; t.classList.toggle('err', !!err); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), err?5200:2800); }
+async function installDriver(btn){
+  btn.disabled = true; const label = btn.textContent; btn.textContent = '正在安装…';
+  try{
+    const r = await api.install_driver();
+    if (r.env){ S.env = r.env; }
+    if (r.ok){ toast(r.message || '驱动已安装'); showSheet(S.env); }
+    else { toast(r.error || '安装没有完成', true); }
+  }catch(e){ toast(String(e), true); }
+  btn.disabled = false; btn.textContent = label;
+}
 function showSheet(env){
   $('checks').innerHTML = env.map(e=>`<div class="check ${e.ok===true?'ok':e.ok===false?'bad':''}"><div class="ic">${e.ok===true?ICON_OK:e.ok===false?ICON_WARN:ICON_DOT}</div><div><div class="t"></div><div class="h"></div></div></div>`).join('');
-  $('checks').querySelectorAll('.check').forEach((el,i)=>{ el.querySelector('.t').textContent = env[i].title; el.querySelector('.h').textContent = env[i].ok===true ? '已就绪' : env[i].hint; });
+  $('checks').querySelectorAll('.check').forEach((el,i)=>{ el.querySelector('.t').textContent = env[i].title; el.querySelector('.h').textContent = env[i].ok===true ? '已就绪' : env[i].hint;
+    if (env[i].ok===false && env[i].action && api.install_driver){
+      const b = document.createElement('button'); b.className = 'btn primary act'; b.textContent = env[i].action_label || '安装驱动';
+      b.addEventListener('click', ()=>installDriver(b)); el.lastChild.appendChild(b);
+    } });
   $('sheet').classList.add('show'); $('sheetOk').focus();
 }
 function bind(){
@@ -904,7 +936,7 @@ function bind(){
   $('actToggle').addEventListener('click', ()=>setLog(!$('activity').classList.contains('open')));
   $('actToggle').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setLog(!$('activity').classList.contains('open')); } });
   document.addEventListener('mousedown', e=>{ if($('activity').classList.contains('open') && !e.target.closest('#activity')) setLog(false); });
-  $('helpBtn').addEventListener('click', ()=>showSheet(S.env));
+  $('helpBtn').addEventListener('click', async ()=>{ if (api.env_check){ try{ S.env = await api.env_check(); }catch(e){} } showSheet(S.env); });
   $('sheetOk').addEventListener('click', ()=>{ $('sheet').classList.remove('show'); try{localStorage.setItem('cr_seen','1')}catch(e){} if(!S.track) setTimeout(()=>openPicker('community'), 250); });
   document.addEventListener('keydown', e=>{
     if (e.key==='Escape') { $('sheet').classList.remove('show'); setLog(false); }
@@ -1062,7 +1094,37 @@ $('imFile').addEventListener('click', async ()=>afterImport(await api.import_fil
 
 /* ---------- 卫星图编辑器 ---------- */
 const E = {g:null, id:null, z:18, cx:0, cy:0, cands:[], drag:null};
-const TILE = (z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+/* 卫星图源（都是 WGS-84 / Web 墨卡托，与 GPS 坐标直接对齐）：Esri 主站 → Esri services → Esri Clarity（Wayback）
+   → EOX Sentinel-2 无云影像（分辨率较低，兜底）。某张图 5 秒内没加载出来或加载失败就换下一个源，
+   能用的源记在 localStorage，下次直接用。 */
+const TILE_SRC = [
+  {id:'esri', attr:'Imagery © Esri, Maxar, Earthstar Geographics', url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
+  {id:'esri-services', attr:'Imagery © Esri, Maxar, Earthstar Geographics', url:(z,x,y)=>`https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
+  {id:'esri-clarity', attr:'Imagery © Esri World Imagery (Clarity / Wayback)', url:(z,x,y)=>`https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
+  {id:'eox', attr:'Sentinel-2 cloudless – s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023)', url:(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/${z}/${y}/${x}.jpg`},
+];
+const T = { idx: (()=>{ try{ const i = TILE_SRC.findIndex(s=>s.id===localStorage.getItem('cr_tiles')); return i<0?0:i; }catch(e){ return 0; } })(), fails: 0, saved: null };
+const TILE = (z,x,y)=>TILE_SRC[T.idx].url(z,x,y);
+{ const a = document.getElementById('edAttr'); if (a) a.textContent = TILE_SRC[T.idx].attr; }
+function tileOk(idx){
+  if (idx!==T.idx) return; T.fails = 0;
+  if (T.saved!==idx){ T.saved = idx; try{ localStorage.setItem('cr_tiles', TILE_SRC[idx].id); }catch(e){} }
+}
+function tileBad(idx){
+  // 每个源最多试一轮，避免全都连不上时来回切换
+  if (idx!==T.idx || T.fails >= TILE_SRC.length-1) return;
+  T.fails++; T.idx = (T.idx+1) % TILE_SRC.length; T.saved = null;
+  for (const img of tileCache.values()){ clearTimeout(img._t); img.onload = img.onerror = null; img.remove(); }
+  tileCache.clear(); const a = document.querySelector('.ed-attr'); if (a) a.textContent = TILE_SRC[T.idx].attr;
+  renderMap();
+}
+function newTile(key, z, x, y){
+  const img = new Image(), idx = T.idx; img.decoding = 'async';
+  img.onload = ()=>{ clearTimeout(img._t); tileOk(idx); };
+  img.onerror = ()=>{ clearTimeout(img._t); if (tileCache.get(key)===img) tileBad(idx); };
+  img._t = setTimeout(()=>{ if (tileCache.get(key)===img && !(img.complete && img.naturalWidth)) tileBad(idx); }, 5000);
+  img.src = TILE(z,x,y); return img;
+}
 const wpx = (la,lo,z)=>{ const n=256*2**z, s=Math.sin(la*Math.PI/180); return [(lo+180)/360*n, (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]; };
 const wll = (x,y,z)=>{ const n=256*2**z; return [Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI, x/n*360-180]; };
 function edSize(){ const r=$('edMap').getBoundingClientRect(); return [r.width, r.height]; }
@@ -1076,12 +1138,12 @@ function renderMap(){
   const want=new Set();
   for(let tx=x0;tx<=x1;tx++) for(let ty=y0;ty<=y1;ty++){
     if(ty<0||ty>=n) continue; const wx=((tx%n)+n)%n; const key=`${E.z}/${wx}/${ty}`; want.add(key);
-    let img=tileCache.get(key); if(!img){ img=new Image(); img.decoding='async'; img.src=TILE(E.z,wx,ty); tileCache.set(key,img); }
+    let img=tileCache.get(key); if(!img){ img=newTile(key,E.z,wx,ty); tileCache.set(key,img); }
     img.style.left=Math.round(tx*256-E.cx+W/2)+'px'; img.style.top=Math.round(ty*256-E.cy+H/2)+'px';
     if(img.parentNode!==box) box.appendChild(img);
   }
   [...box.children].forEach(img=>{ const k=[...tileCache.entries()].find(([,v])=>v===img)?.[0]; if(!want.has(k)) img.remove(); });
-  if (tileCache.size>400){ for(const [k,v] of tileCache){ if(!want.has(k)){ tileCache.delete(k); } if(tileCache.size<250) break; } }
+  if (tileCache.size>400){ for(const [k,v] of tileCache){ if(!want.has(k)){ clearTimeout(v._t); tileCache.delete(k); } if(tileCache.size<250) break; } }
   renderOverlay();
 }
 function pathOf(g, dr){ const {toLL}=enu(g.center[0],g.center[1]);

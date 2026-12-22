@@ -49,45 +49,23 @@ fn usbmux_addr() -> UsbmuxdAddr {
 // ------------------------------------------------------------------
 // 开发者磁盘镜像
 // ------------------------------------------------------------------
-/// 镜像来源：pymobiledevice3 使用的同一个仓库与固定版本标签。
-const DDI_REF: &str = "ddi-27C47";
-const DDI_BUILD: &str = "27C47";
-const DDI_URL: &str = "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage";
-
-async fn http_get(url: &str) -> Result<Vec<u8>, Error> {
-    let resp = tokio::time::timeout(
-        std::time::Duration::from_secs(300),
-        crate::net::request("GET", url, &[("User-Agent", crate::osm::USER_AGENT)], &[]),
-    )
-    .await
-    .map_err(|_| Error::other("下载超时"))?
-    .map_err(Error::other)?;
-    if resp.status != 200 {
-        return Err(Error::other(format!("HTTP Error {}", resp.status)));
-    }
-    Ok(resp.body)
-}
-
-/// 下载（或读取缓存的）一组镜像文件，返回内容，顺序与 names 相同。
+/// 取一组镜像文件（顺序与 names 相同）：随包资源（离线版）→ 用户缓存 → 网络各镜像源，
+/// 每个文件都按固定的 SHA-256 校验，详见 [`crate::sources`]。
 async fn fetch_ddi(kind: &str, names: &[&str], sink: &dyn Sink) -> Result<Vec<Vec<u8>>, Error> {
-    let dir: PathBuf = crate::config::data_dir().join("ddi").join(DDI_BUILD).join(kind);
-    let mut out = Vec::new();
-    let cached: Vec<Option<Vec<u8>>> = names.iter().map(|n| std::fs::read(dir.join(n)).ok().filter(|b| !b.is_empty())).collect();
-    if cached.iter().all(|c| c.is_some()) {
-        return Ok(cached.into_iter().map(|c| c.unwrap()).collect());
+    use crate::sources::{self, FetchEvent};
+    let cache: PathBuf = crate::config::data_dir().join("ddi").join(sources::DDI_BUILD).join(kind);
+    let order = sources::ordered("ddi", &sources::ddi_sources(), |s| &s.id);
+    let report = |e: FetchEvent| match e {
+        FetchEvent::Log(t) => sink.log(&t, Level::Info),
+        FetchEvent::Progress(p) => sink.download(&p),
+    };
+    let r = sources::fetch_ddi(kind, names, &sources::resource_dirs(), &cache, &order, &|id| sources::remember("ddi", id), &report).await;
+    if let Err(e) = &r {
+        // 收起进度条，并让失败原因在日志里可见（挂载失败本身只记调试日志）
+        sink.download(&sources::DownloadProgress { file: String::new(), source: String::new(), bytes: 0, total: 0, speed: 0.0, done: true });
+        sink.log(&format!("开发者镜像下载失败：{e}"), Level::Error);
     }
-    sink.log("正在下载开发者镜像（首次使用，约 20 MB）…", Level::Info);
-    let _ = std::fs::create_dir_all(&dir);
-    for n in names {
-        let url = format!("{DDI_URL}/{DDI_REF}/PersonalizedImages/{kind}/{n}");
-        let data = http_get(&url).await?;
-        let tmp = dir.join(format!("{n}.part"));
-        if std::fs::write(&tmp, &data).is_ok() {
-            let _ = std::fs::rename(&tmp, dir.join(n));
-        }
-        out.push(data);
-    }
-    Ok(out)
+    r.map_err(Error::other)
 }
 
 /// 已挂载则跳过；失败只记 debug 日志不中断（与旧版一致），开发者模式未开则报错。
@@ -178,6 +156,7 @@ enum Cmd {
 
 enum Ev {
     Log(String, Level),
+    Download(crate::sources::DownloadProgress),
     Ready(Result<(), Error>),
 }
 
@@ -193,6 +172,9 @@ struct ChanSink(mpsc::UnboundedSender<Ev>);
 impl Sink for ChanSink {
     fn log(&self, text: &str, level: Level) {
         let _ = self.0.send(Ev::Log(text.to_string(), level));
+    }
+    fn download(&self, p: &crate::sources::DownloadProgress) {
+        let _ = self.0.send(Ev::Download(p.clone()));
     }
 }
 
@@ -312,6 +294,7 @@ impl Device for RealDevice {
         loop {
             match erx.recv().await {
                 Some(Ev::Log(t, l)) => sink.log(&t, l),
+                Some(Ev::Download(p)) => sink.download(&p),
                 Some(Ev::Ready(Ok(()))) => break,
                 Some(Ev::Ready(Err(e))) => {
                     let _ = task.await;

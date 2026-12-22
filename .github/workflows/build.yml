@@ -40,6 +40,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
 
+      - name: 离线版资源：开发者镜像（逐个核对固定的 SHA-256）
+        shell: bash
+        run: bash packaging/offline/fetch-ddi.sh offline-res
+
       - name: 依赖 (Linux)
         if: matrix.kind == 'linux'
         run: |
@@ -63,6 +67,54 @@ jobs:
           mkdir -p out
           cp target/release/bundle/appimage/*.AppImage "out/${{ matrix.name }}.AppImage"
           cp target/release/bundle/deb/*.deb "out/${{ matrix.name }}.deb"
+
+      - name: Offline 版 (Linux AppImage：开发者镜像 + usbmuxd)
+        if: matrix.kind == 'linux'
+        run: |
+          set -euo pipefail
+          W=offline-linux
+          rm -rf $W && mkdir -p $W
+          cp "out/${{ matrix.name }}.AppImage" $W/app.AppImage
+          chmod +x $W/app.AppImage
+          (cd $W && ./app.AppImage --appimage-extract >/dev/null)
+          R=$W/squashfs-root/usr/share/campusrun
+          mkdir -p $R
+          cp -R offline-res/ddi $R/ddi
+          cp packaging/offline/NOTICE.txt $R/NOTICE.txt
+          # usbmuxd 及依赖：Ubuntu 22.04 官方二进制包，原样解出
+          mkdir -p $W/debs $W/root
+          (cd $W/debs && apt-get download usbmuxd libimobiledevice6 libplist3 libusbmuxd6 libusb-1.0-0 libssl3)
+          for d in $W/debs/*.deb; do dpkg-deb -x "$d" $W/root; done
+          B=$R/usbmuxd
+          mkdir -p $B/lib $B/licenses
+          cp $W/root/usr/sbin/usbmuxd $B/usbmuxd
+          find $W/root -name '*.so.*' \( -type f -o -type l \) -exec cp -a {} $B/lib/ \;
+          for d in $W/debs/*.deb; do
+            p=$(dpkg-deb -f "$d" Package); v=$(dpkg-deb -f "$d" Version)
+            mkdir -p $B/licenses/$p
+            cp -L $W/root/usr/share/doc/$p/copyright $B/licenses/$p/copyright
+            echo "$p $v" >> $B/licenses/VERSIONS
+          done
+          cp packaging/linux/usbmuxd/install.sh packaging/linux/usbmuxd/uninstall.sh \
+             packaging/linux/usbmuxd/campusrun-usbmuxd.service packaging/linux/usbmuxd/39-campusrun-usbmuxd.rules \
+             packaging/linux/usbmuxd/NOTICE $B/
+          chmod 755 $B/install.sh $B/uninstall.sh $B/usbmuxd
+          cat $B/licenses/VERSIONS
+          ls -la $B $B/lib
+          LD_LIBRARY_PATH=$B/lib ldd $B/usbmuxd | tee $W/ldd.txt
+          if grep -q "not found" $W/ldd.txt; then exit 1; fi
+          LD_LIBRARY_PATH=$B/lib $B/usbmuxd --version
+          CAMPUSRUN_EXPECT_OFFLINE=1 $W/squashfs-root/usr/bin/CampusRun --selfcheck "$PWD/selfcheck-offline.txt" || (cat selfcheck-offline.txt; exit 1)
+          cat selfcheck-offline.txt
+          curl -fsSL --retry 3 -o $W/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x $W/appimagetool
+          ARCH=x86_64 $W/appimagetool --appimage-extract-and-run --no-appstream $W/squashfs-root "out/${{ matrix.name }}-Offline.AppImage"
+          chmod +x "out/${{ matrix.name }}-Offline.AppImage"
+          # 重新打好的 AppImage 解开后资源仍然齐全
+          mkdir -p $W/check && (cd $W/check && "$GITHUB_WORKSPACE/out/${{ matrix.name }}-Offline.AppImage" --appimage-extract >/dev/null)
+          CAMPUSRUN_EXPECT_OFFLINE=1 $W/check/squashfs-root/usr/bin/CampusRun --selfcheck "$PWD/selfcheck-offline2.txt" || (cat selfcheck-offline2.txt; exit 1)
+          cat selfcheck-offline2.txt
+          ls -la out
 
       - name: Build (Windows)
         if: matrix.kind == 'exe'
@@ -91,6 +143,41 @@ jobs:
           Copy-Item $exe dist/CampusRun/CampusRun.exe
           New-Item -ItemType Directory -Force out | Out-Null
           Compress-Archive -Path dist/CampusRun -DestinationPath "out/${{ matrix.name }}.zip"
+          # 普通版不得包含 Apple 文件
+          $bad = Get-ChildItem -Recurse dist/CampusRun | Where-Object { $_.Extension -in '.msi', '.dmg', '.plist', '.trustcache' }
+          if ($bad) { $bad | Format-List; exit 1 }
+
+      - name: Offline 版 (Windows：开发者镜像 + Apple 设备驱动)
+        if: matrix.kind == 'exe'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $off = "dist-offline/CampusRun"
+          New-Item -ItemType Directory -Force "$off/driver" | Out-Null
+          Copy-Item dist/CampusRun/CampusRun.exe "$off/CampusRun.exe"
+          Copy-Item -Recurse offline-res/ddi "$off/ddi"
+          Copy-Item packaging/offline/NOTICE.txt "$off/NOTICE.txt"
+          function Assert-Apple($f) {
+            $s = Get-AuthenticodeSignature -LiteralPath $f
+            Write-Host "$f : $($s.Status) | $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '(^|, )O="?Apple Inc\.') { throw "Apple 签名无效：$f" }
+          }
+          # Apple 官网的 iTunes 安装程序 → 原样解出 Apple 设备驱动（不作任何修改）
+          curl.exe -fsSL --retry 3 -o iTunes64Setup.exe https://www.apple.com/itunes/download/win64
+          Assert-Apple iTunes64Setup.exe
+          & "C:\Program Files\7-Zip\7z.exe" x iTunes64Setup.exe -oitunes -y | Out-Null
+          Get-ChildItem itunes | Format-Table Name, Length
+          foreach ($m in 'AppleApplicationSupport64.msi', 'AppleMobileDeviceSupport64.msi') {
+            Assert-Apple "itunes/$m"
+            Copy-Item "itunes/$m" "$off/driver/$m"
+          }
+          Get-FileHash "$off/driver/*.msi" -Algorithm SHA256 | Format-List
+          $env:CAMPUSRUN_EXPECT_OFFLINE = "1"
+          $p = Start-Process -FilePath "$off/CampusRun.exe" -ArgumentList '--selfcheck', "$PWD/selfcheck-offline.txt" -Wait -PassThru
+          Get-Content selfcheck-offline.txt -Encoding utf8
+          if ($p.ExitCode -ne 0) { exit 1 }
+          Compress-Archive -Path $off -DestinationPath "out/${{ matrix.name }}-Offline.zip"
+          Get-ChildItem out | Format-Table Name, Length
 
       - name: Smoke test (macOS)
         if: matrix.kind == 'app'
@@ -105,6 +192,24 @@ jobs:
           codesign --force --deep --sign - $APP
           mkdir -p out
           ditto -c -k --keepParent $APP "out/${{ matrix.name }}.zip"
+
+      - name: Offline 版 (macOS：开发者镜像；系统自带 usbmuxd，无需驱动)
+        if: matrix.kind == 'app'
+        run: |
+          set -euo pipefail
+          mkdir -p offline-mac
+          OFF=offline-mac/CampusRun.app
+          ditto target/release/bundle/macos/CampusRun.app "$OFF"
+          mkdir -p "$OFF/Contents/Resources"
+          cp -R offline-res/ddi "$OFF/Contents/Resources/ddi"
+          cp packaging/offline/NOTICE.txt "$OFF/Contents/Resources/NOTICE.txt"
+          # 加了资源后重新 ad-hoc 签名，否则签名失效
+          codesign --force --deep --sign - "$OFF"
+          codesign --verify --deep --strict "$OFF"
+          CAMPUSRUN_EXPECT_OFFLINE=1 "$OFF/Contents/MacOS/CampusRun" --selfcheck "$PWD/selfcheck-offline.txt" || (cat selfcheck-offline.txt; exit 1)
+          cat selfcheck-offline.txt
+          ditto -c -k --keepParent "$OFF" "out/${{ matrix.name }}-Offline.zip"
+          ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
