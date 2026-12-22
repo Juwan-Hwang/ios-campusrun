@@ -143,11 +143,13 @@ jobs:
           if (-not (Select-String -Path smoke.txt -Encoding utf8 -Pattern '已恢复手机真实定位')) { exit 1 }
           New-Item -ItemType Directory -Force dist/CampusRun | Out-Null
           Copy-Item $exe dist/CampusRun/CampusRun.exe
-          New-Item -ItemType Directory -Force out | Out-Null
-          Compress-Archive -Path dist/CampusRun -DestinationPath "out/${{ matrix.name }}.zip"
-          # 普通版不得包含 Apple 文件
+          # 普通版只发布单个 exe，不得包含 Apple 文件
           $bad = Get-ChildItem -Recurse dist/CampusRun | Where-Object { $_.Extension -in '.msi', '.dmg', '.plist', '.trustcache' }
           if ($bad) { $bad | Format-List; exit 1 }
+          $files = @(Get-ChildItem -Recurse -File dist/CampusRun)
+          if ($files.Count -ne 1) { $files | Format-List; exit 1 }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item dist/CampusRun/CampusRun.exe "out/${{ matrix.name }}.exe"
 
       - name: Offline 版 (Windows：开发者镜像 + Apple 设备驱动)
         if: matrix.kind == 'exe'
@@ -195,8 +197,10 @@ jobs:
             --burst 1 --start-hold 0 --end-hold 0 --no-hold | tee smoke.txt
           grep -q "已恢复手机真实定位" smoke.txt
           codesign --force --deep --sign - $APP
+          codesign --verify --deep --strict $APP
           mkdir -p out
-          ditto -c -k --keepParent $APP "out/${{ matrix.name }}.zip"
+          # 标准拖拽安装 dmg：CampusRun.app + 指向「应用程序」的快捷方式
+          bash packaging/macos/make-dmg.sh $APP "out/${{ matrix.name }}.dmg"
 
       - name: Offline 版 (macOS：开发者镜像；系统自带 usbmuxd，无需驱动)
         if: matrix.kind == 'app'
@@ -213,7 +217,15 @@ jobs:
           codesign --verify --deep --strict "$OFF"
           CAMPUSRUN_EXPECT_OFFLINE=1 "$OFF/Contents/MacOS/CampusRun" --selfcheck "$PWD/selfcheck-offline.txt" || (cat selfcheck-offline.txt; exit 1)
           cat selfcheck-offline.txt
-          ditto -c -k --keepParent "$OFF" "out/${{ matrix.name }}-Offline.zip"
+          bash packaging/macos/make-dmg.sh "$OFF" "out/${{ matrix.name }}-Offline.dmg"
+          # dmg 挂载后资源仍然齐全、签名有效
+          MNT=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$MNT" "out/${{ matrix.name }}-Offline.dmg"
+          ls -la "$MNT"
+          codesign --verify --deep --strict "$MNT/CampusRun.app"
+          CAMPUSRUN_EXPECT_OFFLINE=1 "$MNT/CampusRun.app/Contents/MacOS/CampusRun" --selfcheck "$PWD/selfcheck-offline2.txt" || (cat selfcheck-offline2.txt; hdiutil detach "$MNT"; exit 1)
+          cat selfcheck-offline2.txt
+          hdiutil detach "$MNT"
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -233,7 +245,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
+            out/*.exe
             out/*.zip
+            out/*.dmg
             out/*.AppImage
             out/*.deb
           name: CampusRun ${{ github.ref_name }}

@@ -133,7 +133,7 @@ pub fn ddi_sources() -> Vec<Source> {
 }
 
 /// 随包资源目录（离线版把 `ddi/`、`driver/`、`usbmuxd/` 放在这里）：
-/// `CAMPUSRUN_RESOURCE_DIR`；可执行文件旁边（Windows 压缩包）；`../Resources`（macOS .app）；
+/// `CAMPUSRUN_RESOURCE_DIR`；可执行文件旁边（Windows 离线版 zip）；`../Resources`（macOS .app）；
 /// `../share/campusrun` 与 `$APPDIR/usr/share/campusrun`（Linux AppImage）。
 pub fn resource_dirs() -> Vec<PathBuf> {
     let mut v = Vec::new();

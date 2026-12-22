@@ -32,12 +32,12 @@
 
 ## 开始使用
 
-1. 从 [Releases](../../releases/latest) 下载对应系统的版本。网络较慢时，选文件名带 **Offline** 的离线版。
+1. 从 [Releases](../../releases/latest) 下载对应系统的版本。网络较慢时，选文件名带 **Offline** 的离线版（Windows 离线版是压缩包，解压后打开 `CampusRun.exe`）。
 
    | 系统 | 下载 |
    | --- | --- |
-   | Windows 10 / 11 | `CampusRun-Windows-x64.zip`，解压后打开 `CampusRun.exe` |
-   | macOS 13+（Apple 芯片） | `CampusRun-macOS-arm64.zip`，解压后拖进「应用程序」 |
+   | Windows 10 / 11 | `CampusRun-Windows-x64.exe`，下载后直接双击运行 |
+   | macOS 13+（Apple 芯片） | `CampusRun-macOS-arm64.dmg`，打开 dmg，把 CampusRun 拖进「应用程序」 |
    | Linux | `CampusRun-Linux-x64.deb` 或 `CampusRun-Linux-x64.AppImage` |
 
 2. 用数据线连接 iPhone，解锁并点「信任此电脑」。

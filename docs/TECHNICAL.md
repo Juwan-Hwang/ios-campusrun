@@ -25,7 +25,7 @@
 | 离线版 | 多带的内容 |
 | --- | --- |
 | Windows（`-Offline.zip`） | 开发者磁盘镜像（`ddi/`）；Apple 设备驱动 `AppleMobileDeviceSupport64.msi`（`driver/`，从 Apple 官网的 iTunes 安装程序里原样取出，保留 Apple 数字签名，安装前程序会再核对一次签名）；`NOTICE.txt` |
-| macOS（`-Offline.zip`） | 开发者磁盘镜像（在 `CampusRun.app/Contents/Resources/ddi`）。macOS 自带 usbmuxd，不需要驱动 |
+| macOS（`-Offline.dmg`） | 开发者磁盘镜像（在 `CampusRun.app/Contents/Resources/ddi`）。macOS 自带 usbmuxd，不需要驱动 |
 | Linux（`-Offline.AppImage`） | 开发者磁盘镜像；`usbmuxd` 及其依赖库（取自 Ubuntu 22.04 官方软件包，GPL / LGPL，许可证与源码地址见包内 `usbmuxd/NOTICE`） |
 
 Linux 离线版点「安装 usbmuxd」时：先把文件复制到 `/tmp`，再通过 `pkexec` 以 root 安装到 `/opt/campusrun/usbmuxd`，注册 systemd 服务 `campusrun-usbmuxd` 和 udev 规则 `39-campusrun-usbmuxd.rules` 并启动。没有 `pkexec` 时请用 `sudo apt install usbmuxd`。卸载：`sudo sh /opt/campusrun/usbmuxd/uninstall.sh`。系统已经装了 usbmuxd 时不会重复安装。
@@ -83,7 +83,7 @@ cargo run -p campusrun-core --example net_probe   # 联网自检：地点搜索�
 - `CAMPUSRUN_DATA_DIR`：把数据目录换到别处；`CAMPUSRUN_DEBUG=1`：打开 WebView 开发者工具。
 - 直接用浏览器打开 `web/index.html` 会进入演示模式。
 - `CAMPUSRUN_RESOURCE_DIR`：额外的随包资源目录（`ddi/`、`driver/`、`usbmuxd/`），调试离线版用。
-- CI（`.github/workflows/build.yml`）在每次推送时运行测试，并打包 Windows（zip）、macOS（zip）、Linux（AppImage / deb）及三个离线版（开发者镜像用 `packaging/offline/ddi.sha256` 校验；Windows 驱动从 iTunes 官方安装包用 7-Zip 解出并核对 Apple 签名；Linux 解开 AppImage 加入文件后用 appimagetool 重新打包；macOS 加入资源后重新 ad-hoc 签名）；推送 `v*` 标签会发布 Release，说明取自 `docs/release-notes/<标签>.md`。
+- CI（`.github/workflows/build.yml`）在每次推送时运行测试，并打包 Windows（单个 exe；离线版为 zip，exe 旁带 `ddi/`、`driver/`）、macOS（拖拽安装 dmg，`packaging/macos/make-dmg.sh`）、Linux（AppImage / deb）及三个离线版（开发者镜像用 `packaging/offline/ddi.sha256` 校验；Windows 驱动从 iTunes 官方安装包用 7-Zip 解出并核对 Apple 签名；Linux 解开 AppImage 加入文件后用 appimagetool 重新打包；macOS 加入资源后重新 ad-hoc 签名）；推送 `v*` 标签会发布 Release，说明取自 `docs/release-notes/<标签>.md`。
 
 与 iPhone 的通信用 [idevice](https://github.com/jkcoxson/idevice)（固定版本）：usbmuxd → lockdown → CoreDeviceProxy 隧道（进程内用户态 TCP 栈）→ RSD → DVT 位置模拟；首次使用时自动挂载个性化开发者镜像（通过 Apple TSS 签名）。
 
