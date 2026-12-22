@@ -133,7 +133,7 @@ sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appi
 cargo run -p campusrun                            # 图形界面（调试版）
 cargo build -p campusrun --release                # 发布版可执行文件：target/release/CampusRun(.exe)
 cargo test -p campusrun-core                      # 测试：几何、配速、定时、场地库、分享码、假设备完整流程
-python tools/test_issue_to_track.py               # 社区场地机器人测试
+cargo test -p issue-to-track                      # 社区场地机器人测试
 npx @tauri-apps/cli@2 build --bundles app         # macOS：打包 CampusRun.app
 npx @tauri-apps/cli@2 build --bundles appimage,deb  # Linux：打包 AppImage 与 deb
 cargo run -p campusrun-core --example net_probe   # 联网自检：地点搜索、跑道识别、开发者镜像下载
@@ -159,7 +159,7 @@ cargo run -p campusrun-core --example net_probe   # 联网自检：地点搜索�
 | `src-tauri/` | 桌面程序（Tauri）：窗口、命令转发、文件对话框、图标与打包配置 |
 | `web/index.html` | 界面（单文件，无框架） |
 | `community/` | 社区场地数据与来源说明 |
-| `tools/issue_to_track.py` | 把「贡献新场地」issue 转成数据条目（CI 机器人使用） |
+| `tools/issue-to-track/` | 把「贡献新场地」issue 转成数据条目（CI 机器人使用，Rust，复用核心库的分享码解码） |
 | `docs/` | 截图与各版本发布说明 |
 | `packaging/` | README 用的图标 |
 

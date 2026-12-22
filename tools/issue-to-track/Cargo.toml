@@ -1,0 +1,21 @@
+[package]
+name = "issue-to-track"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+description = "CI 机器人：把「贡献新场地」issue 转成 community/tracks.json 的新条目"
+
+[[bin]]
+name = "issue-to-track"
+path = "src/main.rs"
+
+[dependencies]
+# 复用核心库的分享码解码与局部切平面；关掉 device 特性，不编译 idevice
+campusrun-core = { path = "../../crates/campusrun-core", default-features = false }
+serde_json = { workspace = true }
+serde = "1"
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+pinyin = { version = "0.10", default-features = false, features = ["plain"] }

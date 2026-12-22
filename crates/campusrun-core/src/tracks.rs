@@ -408,7 +408,7 @@ mod tests {
             community: false,
         };
         let code = to_share_code(&t);
-        // 与 tools/test_issue_to_track.py 共用的固定向量（机器人用 Python 解码）
+        // 与 tools/issue-to-track 的单元测试共用的固定向量
         assert_eq!(code, "CR2:AD1vEoAHpD24C_cgYA7mtYvor5XlpKflraYA5Lic5qCh5Yy6xbc");
         let back = from_share_code(&format!("看看这个 {code} 谢谢")).unwrap();
         assert_eq!(back.name, "测试大学");

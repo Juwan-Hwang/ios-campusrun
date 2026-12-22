@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install pypinyin
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: 编译机器人
+        run: cargo build --release -p issue-to-track --locked
       - name: 转换 issue
         id: conv
         env:
@@ -26,7 +26,7 @@ jobs:
         run: |
           printf '%s' "$BODY" > /tmp/body.md
           set +e
-          python tools/issue_to_track.py /tmp/body.md "${{ github.event.issue.number }}" "${{ github.event.issue.user.login }}" > /tmp/out.txt
+          cargo run --release -q -p issue-to-track --locked -- /tmp/body.md "${{ github.event.issue.number }}" "${{ github.event.issue.user.login }}" > /tmp/out.txt
           echo "code=$?" >> "$GITHUB_OUTPUT"
           {
             echo 'msg<<EOF'

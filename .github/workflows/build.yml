@@ -22,10 +22,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: 核心库测试（几何/配速/定时/场地库/分享码/假设备完整流程）
         run: cargo test -p campusrun-core --release
-      - uses: actions/setup-python@v6
-        with: { python-version: "3.12" }
       - name: 社区场地机器人测试
-        run: python tools/test_issue_to_track.py
+        run: cargo test -p issue-to-track --release
 
   package:
     needs: test

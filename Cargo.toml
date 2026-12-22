@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/campusrun-core", "src-tauri"]
+members = ["crates/campusrun-core", "src-tauri", "tools/issue-to-track"]
 default-members = ["crates/campusrun-core", "src-tauri"]
 resolver = "2"
 

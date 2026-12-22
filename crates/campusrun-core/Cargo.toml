@@ -17,10 +17,10 @@ path = "src/lib.rs"
 [features]
 default = ["device"]
 # 真实 iPhone（idevice）。关掉后只剩假设备，便于在没有 usbmuxd 的环境里测试
-device = []
+device = ["dep:idevice"]
 
 [dependencies]
-idevice = { workspace = true }
+idevice = { workspace = true, optional = true }
 tokio = { workspace = true, features = ["rt", "time", "sync", "macros", "net", "io-util", "signal"] }
 serde_json = { workspace = true }
 plist = { workspace = true }
