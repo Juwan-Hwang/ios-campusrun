@@ -26,7 +26,7 @@
 
 - **任意学校都能用**：内置 46 所学校、157 块社区操场，按校名、简称或拼音搜索（`川大`、`cx`、`chengxin` 都行）；没有的学校在卫星图上几分钟就能画好。
 - **贴近真实的轨迹**：沿第 1 道计量线（可选 1–8 道）绕圈，配速在设定值附近平滑起伏，并带有细小的横向摆动。
-- **插上就就位**：插上 iPhone 自动连接并停在起点，点「出发」才开始跑。
+- **插上自动就位**：插上 iPhone 自动连接并停在起点，点「出发」才开始跑。
 - **跑步中随时调整**：距离、配速、波动等改完立即生效；把距离调大会从终点接着跑。
 - **停在终点**：跑完一直停在终点，点「停止」才恢复真实定位，不怕记录 App 还没结算。
 - **场地分享**：一行分享码（`CR2:` 开头，带校验）发给同学即可导入，完全离线；也可以导出为 JSON 文件。
@@ -78,7 +78,7 @@
 
 | 离线版 | 多带的内容 |
 | --- | --- |
-| Windows（`-Offline.zip`） | 开发者磁盘镜像（`ddi/`）；Apple 设备驱动 `AppleMobileDeviceSupport64.msi`（`driver/`，从 Apple 官网的 iTunes 安装程序里原样取出，保留 Apple 数字签名，安装前程序会再核对一次签名；新版 iTunes 已不再单独提供 Apple Application Support）；`NOTICE.txt` |
+| Windows（`-Offline.zip`） | 开发者磁盘镜像（`ddi/`）；Apple 设备驱动 `AppleMobileDeviceSupport64.msi`（`driver/`，从 Apple 官网的 iTunes 安装程序里原样取出，保留 Apple 数字签名，安装前程序会再核对一次签名）；`NOTICE.txt` |
 | macOS（`-Offline.zip`） | 开发者磁盘镜像（在 `CampusRun.app/Contents/Resources/ddi`）。macOS 自带 usbmuxd，不需要驱动 |
 | Linux（`-Offline.AppImage`） | 开发者磁盘镜像；`usbmuxd` 及其依赖库（取自 Ubuntu 22.04 官方软件包，GPL / LGPL，许可证与源码地址见包内 `usbmuxd/NOTICE`） |
 
